@@ -14,7 +14,6 @@ import {
   Eye,
   CheckCircle2,
   Clock3,
-  PackageCheck,
   Plus,
 } from "lucide-react";
 
@@ -22,29 +21,17 @@ import {
 // TYPES
 // =========================
 interface OrderType {
-
   _id: string;
-
   orderId: string;
-
   customerName: string;
-
   phone: string;
-
   product: string;
-
   quantity: number;
-
   amount: number;
-
   paid: number;
-
   remaining: number;
-
   status: string;
-
   design?: string;
-
   createdAt: string;
 }
 
@@ -491,12 +478,11 @@ export default function StaffPage() {
       {/* MAIN */}
       <div className="p-6">
 
-        {/* SEARCH + FILTER */}
-        <div className="bg-white rounded-[30px] shadow-[0_10px_50px_rgba(0,0,0,0.08)] p-5 mb-8 border border-zinc-200">
+        {/* SEARCH */}
+        <div className="bg-white rounded-[30px] shadow-xl p-5 mb-8 border border-zinc-200">
 
           <div className="flex flex-col md:flex-row gap-4">
 
-            {/* SEARCH */}
             <div className="flex items-center gap-4 flex-1 bg-zinc-100 rounded-2xl px-5">
 
               <Search className="text-zinc-500" />
@@ -515,7 +501,6 @@ export default function StaffPage() {
 
             </div>
 
-            {/* FILTER */}
             <select
               value={statusFilter}
               onChange={(e) =>
@@ -552,349 +537,200 @@ export default function StaffPage() {
 
         </div>
 
-        {/* ORDERS */}
-        {loading ? (
-
-          <div className="text-center text-4xl font-black py-20">
-            Loading Orders...
-          </div>
-
-        ) : filteredOrders.length ===
-          0 ? (
-
-          <div className="text-center text-4xl font-black py-20">
-            No Orders Found
-          </div>
-
-        ) : (
-
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-7">
-
-            {filteredOrders.map(
-              (order) => (
-
-                <div
-                  key={order._id}
-                  className="bg-white rounded-[35px] p-7 shadow-[0_15px_60px_rgba(0,0,0,0.08)] border border-zinc-200 hover:-translate-y-1 transition-all duration-300"
-                >
-
-                  {/* TOP */}
-                  <div className="flex items-start justify-between mb-6">
-
-                    <div>
-
-                      <h2 className="text-2xl font-black">
-                        {order.orderId}
-                      </h2>
-
-                      <p className="text-zinc-500 mt-1">
-                        {order.customerName}
-                      </p>
-
-                    </div>
-
-                    <div className="bg-black text-white px-4 py-2 rounded-2xl text-sm font-bold">
-                      Qty {order.quantity}
-                    </div>
-
-                  </div>
-
-                  {/* PRODUCT */}
-                  <div className="bg-zinc-100 rounded-2xl p-5 mb-5">
-
-                    <p className="text-zinc-500 text-sm">
-                      Product
-                    </p>
-
-                    <h3 className="text-xl font-black mt-1">
-                      {order.product}
-                    </h3>
-
-                  </div>
-
-                  {/* PHONE */}
-                  <div className="bg-zinc-100 rounded-2xl p-5 mb-5">
-
-                    <p className="text-zinc-500 text-sm">
-                      Phone
-                    </p>
-
-                    <h3 className="text-xl font-black mt-1">
-                      {order.phone}
-                    </h3>
-
-                  </div>
-
-                  {/* STATUS */}
-                  <div className="mb-5">
-
-                    <p className="text-zinc-500 text-sm mb-2">
-                      Order Status
-                    </p>
-
-                    <select
-                      value={order.status}
-
-                      onChange={(e) =>
-                        updateStatus(
-                          order._id,
-                          e.target.value
-                        )
-                      }
-
-                      className="w-full border border-zinc-200 rounded-2xl px-5 py-4 outline-none font-bold"
-                    >
-
-                      <option>
-                        Order Received
-                      </option>
-
-                      <option>
-                        Processing
-                      </option>
-
-                      <option>
-                        Ready
-                      </option>
-
-                      <option>
-                        Completed
-                      </option>
-
-                    </select>
-
-                  </div>
-
-                  {/* ACTIONS */}
-                  <div className="flex gap-3">
-
-                    {/* VIEW DESIGN */}
-                    {order.design && (
-
-                      <a
-                        href={
-                          order.design
-                        }
-                        target="_blank"
-                        className="flex-1 bg-blue-600 hover:bg-blue-700 text-white py-4 rounded-2xl font-bold flex items-center justify-center gap-2 transition-all"
-                      >
-
-                        <Eye size={18} />
-
-                        View
-
-                      </a>
-
-                    )}
-
-                    {/* UPLOAD DESIGN */}
-                    <button
-                      onClick={() =>
-                        uploadDesign(
-                          order._id
-                        )
-                      }
-                      className="flex-1 bg-gradient-to-r from-purple-500 to-fuchsia-600 hover:scale-105 transition-all text-white py-4 rounded-2xl font-bold flex items-center justify-center gap-2"
-                    >
-
-                      <Upload size={18} />
-
-                      {order.design
-                        ? "Replace"
-                        : "Upload"}
-
-                    </button>
-
-                  </div>
-
-                  {/* STATUS BADGE */}
-                  <div className="mt-6">
-
-                    <div
-                      className={`w-full py-4 rounded-2xl flex items-center justify-center gap-2 font-black text-lg ${
-                        order.status ===
-                        "Completed"
-
-                          ? "bg-green-100 text-green-700"
-
-                          : order.status ===
-                            "Ready"
-
-                          ? "bg-blue-100 text-blue-700"
-
-                          : "bg-yellow-100 text-yellow-700"
-                      }`}
-                    >
-
-                      {order.status ===
-                      "Completed" ? (
-
-                        <CheckCircle2 />
-
-                      ) : (
-
-                        <Clock3 />
-
-                      )}
-
-                      {order.status}
-
-                    </div>
-
-                  </div>
-
-                </div>
-              )
-            )}
-
-          </div>
-        )}
-
       </div>
 
       {/* ADD ORDER MODAL */}
       {showModal && (
 
-        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 p-5">
+        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-md flex items-center justify-center p-5">
 
-          <div className="bg-white rounded-[35px] w-full max-w-xl p-8 shadow-2xl">
+          <div className="w-full max-w-2xl bg-white rounded-[40px] shadow-2xl overflow-hidden">
 
-            <h2 className="text-4xl font-black mb-8">
-              Add New Order
-            </h2>
+            <div className="bg-gradient-to-r from-black to-zinc-800 px-8 py-7 text-white">
 
-            <div className="space-y-4">
+              <h2 className="text-4xl font-black">
+                Create New Order 🚀
+              </h2>
 
-              <input
-                type="text"
-                placeholder="Customer Name"
-                value={formData.customerName}
-                onChange={(e) =>
-                  setFormData({
-                    ...formData,
-                    customerName:
-                      e.target.value,
-                  })
-                }
-                className="w-full border border-zinc-200 rounded-2xl px-5 py-4 outline-none"
-              />
-
-              <input
-                type="text"
-                placeholder="Phone Number"
-                value={formData.phone}
-                onChange={(e) =>
-                  setFormData({
-                    ...formData,
-                    phone:
-                      e.target.value,
-                  })
-                }
-                className="w-full border border-zinc-200 rounded-2xl px-5 py-4 outline-none"
-              />
-
-              <input
-                type="text"
-                placeholder="Product"
-                value={formData.product}
-                onChange={(e) =>
-                  setFormData({
-                    ...formData,
-                    product:
-                      e.target.value,
-                  })
-                }
-                className="w-full border border-zinc-200 rounded-2xl px-5 py-4 outline-none"
-              />
-
-              <input
-                type="number"
-                placeholder="Quantity"
-                value={formData.quantity}
-                onChange={(e) =>
-                  setFormData({
-                    ...formData,
-                    quantity:
-                      Number(
-                        e.target.value
-                      ),
-                  })
-                }
-                className="w-full border border-zinc-200 rounded-2xl px-5 py-4 outline-none"
-              />
-
-              <input
-                type="number"
-                placeholder="Amount"
-                value={formData.amount}
-                onChange={(e) =>
-                  setFormData({
-                    ...formData,
-                    amount:
-                      Number(
-                        e.target.value
-                      ),
-                  })
-                }
-                className="w-full border border-zinc-200 rounded-2xl px-5 py-4 outline-none"
-              />
-
-              <input
-                type="number"
-                placeholder="Paid"
-                value={formData.paid}
-                onChange={(e) =>
-                  setFormData({
-                    ...formData,
-                    paid:
-                      Number(
-                        e.target.value
-                      ),
-                  })
-                }
-                className="w-full border border-zinc-200 rounded-2xl px-5 py-4 outline-none"
-              />
+              <p className="text-zinc-400 mt-2">
+                Add customer order details
+              </p>
 
             </div>
 
-            {/* REMAINING */}
-            <div className="mt-5 text-xl font-black text-red-500">
+            <div className="p-8">
 
-              Remaining:
-              ₹ {
-                formData.amount -
-                formData.paid
-              }
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
 
-            </div>
+                <input
+                  type="text"
+                  placeholder="Customer Name"
+                  value={formData.customerName}
+                  onChange={(e) =>
+                    setFormData({
+                      ...formData,
+                      customerName:
+                        e.target.value,
+                    })
+                  }
+                  className="w-full bg-zinc-100 border border-zinc-200 rounded-2xl px-5 py-4 outline-none"
+                />
 
-            {/* BUTTONS */}
-            <div className="flex gap-4 mt-8">
+                <input
+                  type="text"
+                  placeholder="Phone Number"
+                  value={formData.phone}
+                  onChange={(e) =>
+                    setFormData({
+                      ...formData,
+                      phone:
+                        e.target.value,
+                    })
+                  }
+                  className="w-full bg-zinc-100 border border-zinc-200 rounded-2xl px-5 py-4 outline-none"
+                />
 
-              <button
-                onClick={
-                  createOrder
-                }
-                disabled={creating}
-                className="flex-1 bg-black text-white py-4 rounded-2xl font-black hover:scale-[1.02] transition-all"
-              >
+                <input
+                  type="text"
+                  placeholder="Product"
+                  value={formData.product}
+                  onChange={(e) =>
+                    setFormData({
+                      ...formData,
+                      product:
+                        e.target.value,
+                    })
+                  }
+                  className="w-full bg-zinc-100 border border-zinc-200 rounded-2xl px-5 py-4 outline-none"
+                />
 
-                {creating
-                  ? "Creating..."
-                  : "Create Order"}
+                <input
+                  type="number"
+                  placeholder="Quantity"
+                  value={formData.quantity}
+                  onChange={(e) =>
+                    setFormData({
+                      ...formData,
+                      quantity:
+                        Number(
+                          e.target.value
+                        ),
+                    })
+                  }
+                  className="w-full bg-zinc-100 border border-zinc-200 rounded-2xl px-5 py-4 outline-none"
+                />
 
-              </button>
+                <input
+                  type="number"
+                  placeholder="Amount"
+                  value={formData.amount}
+                  onChange={(e) =>
+                    setFormData({
+                      ...formData,
+                      amount:
+                        Number(
+                          e.target.value
+                        ),
+                    })
+                  }
+                  className="w-full bg-zinc-100 border border-zinc-200 rounded-2xl px-5 py-4 outline-none"
+                />
 
-              <button
-                onClick={() =>
-                  setShowModal(false)
-                }
-                className="flex-1 bg-zinc-200 text-black py-4 rounded-2xl font-black"
-              >
+                <input
+                  type="number"
+                  placeholder="Paid"
+                  value={formData.paid}
+                  onChange={(e) =>
+                    setFormData({
+                      ...formData,
+                      paid:
+                        Number(
+                          e.target.value
+                        ),
+                    })
+                  }
+                  className="w-full bg-zinc-100 border border-zinc-200 rounded-2xl px-5 py-4 outline-none"
+                />
 
-                Cancel
+              </div>
 
-              </button>
+              <div className="mt-8 grid grid-cols-3 gap-4">
+
+                <div className="bg-blue-50 rounded-3xl p-5">
+
+                  <p className="text-blue-600 font-semibold">
+                    Total
+                  </p>
+
+                  <h3 className="text-3xl font-black text-blue-700 mt-2">
+
+                    ₹ {formData.amount}
+
+                  </h3>
+
+                </div>
+
+                <div className="bg-green-50 rounded-3xl p-5">
+
+                  <p className="text-green-600 font-semibold">
+                    Paid
+                  </p>
+
+                  <h3 className="text-3xl font-black text-green-700 mt-2">
+
+                    ₹ {formData.paid}
+
+                  </h3>
+
+                </div>
+
+                <div className="bg-red-50 rounded-3xl p-5">
+
+                  <p className="text-red-600 font-semibold">
+                    Remaining
+                  </p>
+
+                  <h3 className="text-3xl font-black text-red-600 mt-2">
+
+                    ₹ {
+                      formData.amount -
+                      formData.paid
+                    }
+
+                  </h3>
+
+                </div>
+
+              </div>
+
+              <div className="flex gap-4 mt-8">
+
+                <button
+                  onClick={
+                    createOrder
+                  }
+                  disabled={creating}
+                  className="flex-1 bg-black text-white py-5 rounded-2xl font-black"
+                >
+
+                  {creating
+                    ? "Creating..."
+                    : "Create Order"}
+
+                </button>
+
+                <button
+                  onClick={() =>
+                    setShowModal(false)
+                  }
+                  className="flex-1 bg-zinc-200 text-black py-5 rounded-2xl font-black"
+                >
+
+                  Cancel
+
+                </button>
+
+              </div>
 
             </div>
 
