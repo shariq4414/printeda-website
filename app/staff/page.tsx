@@ -12,8 +12,6 @@ import {
   Search,
   Upload,
   Eye,
-  CheckCircle2,
-  Clock3,
   Plus,
 } from "lucide-react";
 
@@ -47,7 +45,7 @@ export default function StaffPage() {
   } = useUser();
 
   // =========================
-  // ALLOWED EMAIL
+  // STAFF EMAIL
   // =========================
   const allowedEmail =
     "hello.printeda@gmail.com";
@@ -220,6 +218,7 @@ export default function StaffPage() {
     } finally {
 
       setCreating(false);
+
     }
   };
 
@@ -532,6 +531,230 @@ export default function StaffPage() {
               </option>
 
             </select>
+
+          </div>
+
+        </div>
+
+        {/* ORDERS TABLE */}
+        <div className="bg-white rounded-[35px] shadow-2xl overflow-hidden border border-zinc-200">
+
+          <div className="overflow-x-auto">
+
+            <table className="w-full">
+
+              {/* HEADER */}
+              <thead className="bg-black text-white">
+
+                <tr>
+
+                  <th className="p-5 text-left">
+                    Order ID
+                  </th>
+
+                  <th className="p-5 text-left">
+                    Customer
+                  </th>
+
+                  <th className="p-5 text-left">
+                    Product
+                  </th>
+
+                  <th className="p-5 text-left">
+                    Amount
+                  </th>
+
+                  <th className="p-5 text-left">
+                    Paid
+                  </th>
+
+                  <th className="p-5 text-left">
+                    Remaining
+                  </th>
+
+                  <th className="p-5 text-left">
+                    Status
+                  </th>
+
+                  <th className="p-5 text-left">
+                    Design
+                  </th>
+
+                </tr>
+
+              </thead>
+
+              {/* BODY */}
+              <tbody>
+
+                {loading ? (
+
+                  <tr>
+
+                    <td
+                      colSpan={8}
+                      className="text-center py-20 text-2xl font-black"
+                    >
+
+                      Loading Orders...
+
+                    </td>
+
+                  </tr>
+
+                ) : filteredOrders.length === 0 ? (
+
+                  <tr>
+
+                    <td
+                      colSpan={8}
+                      className="text-center py-20 text-zinc-500 text-xl font-semibold"
+                    >
+
+                      No Orders Found
+
+                    </td>
+
+                  </tr>
+
+                ) : (
+
+                  filteredOrders.map(
+                    (order) => (
+
+                      <tr
+                        key={order._id}
+                        className="border-b hover:bg-zinc-50 transition-all"
+                      >
+
+                        {/* ORDER ID */}
+                        <td className="p-5 font-black">
+                          {order.orderId}
+                        </td>
+
+                        {/* CUSTOMER */}
+                        <td className="p-5">
+
+                          <div>
+
+                            <h3 className="font-bold text-lg">
+                              {order.customerName}
+                            </h3>
+
+                            <p className="text-zinc-500 text-sm">
+                              {order.phone}
+                            </p>
+
+                          </div>
+
+                        </td>
+
+                        {/* PRODUCT */}
+                        <td className="p-5 font-semibold">
+                          {order.product}
+                        </td>
+
+                        {/* AMOUNT */}
+                        <td className="p-5 font-black">
+                          ₹ {order.amount}
+                        </td>
+
+                        {/* PAID */}
+                        <td className="p-5 font-black text-green-600">
+                          ₹ {order.paid}
+                        </td>
+
+                        {/* REMAINING */}
+                        <td className="p-5 font-black text-red-500">
+                          ₹ {order.remaining}
+                        </td>
+
+                        {/* STATUS */}
+                        <td className="p-5">
+
+                          <select
+                            value={order.status}
+                            onChange={(e) =>
+                              updateStatus(
+                                order._id,
+                                e.target.value
+                              )
+                            }
+                            className="bg-zinc-100 border border-zinc-200 rounded-2xl px-4 py-3 outline-none font-semibold"
+                          >
+
+                            <option>
+                              Order Received
+                            </option>
+
+                            <option>
+                              Processing
+                            </option>
+
+                            <option>
+                              Ready
+                            </option>
+
+                            <option>
+                              Completed
+                            </option>
+
+                          </select>
+
+                        </td>
+
+                        {/* DESIGN */}
+                        <td className="p-5">
+
+                          <div className="flex flex-col gap-3">
+
+                            {order.design ? (
+
+                              <a
+                                href={
+                                  order.design
+                                }
+                                target="_blank"
+                                className="flex items-center gap-2 text-blue-600 font-bold"
+                              >
+
+                                <Eye size={18} />
+
+                                View
+
+                              </a>
+
+                            ) : (
+
+                              <button
+                                onClick={() =>
+                                  uploadDesign(
+                                    order._id
+                                  )
+                                }
+                                className="bg-gradient-to-r from-purple-500 to-fuchsia-600 text-white px-5 py-3 rounded-2xl font-bold flex items-center gap-2"
+                              >
+
+                                <Upload size={18} />
+
+                                Upload
+
+                              </button>
+
+                            )}
+
+                          </div>
+
+                        </td>
+
+                      </tr>
+                    )
+                  )
+                )}
+
+              </tbody>
+
+            </table>
 
           </div>
 
