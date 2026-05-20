@@ -728,20 +728,22 @@ export default function StaffPage() {
 
                       </a>
                     )}
-
                     {/* DOWNLOAD */}
-                    {order.design && (
+{order.design && (
 
-                      <a
-                        href={order.design}
-                        download
-                        className="bg-green-600 hover:bg-green-700 transition-all text-white px-4 py-2 rounded-xl text-sm font-semibold"
-                      >
+  <a
+    href={`${order.design}?fl_attachment=true`}
+    target="_blank"
+    rel="noopener noreferrer"
+    className="bg-green-600 hover:bg-green-700 transition-all text-white px-4 py-2 rounded-xl text-sm font-semibold"
+  >
 
-                        Download
+    Download
 
-                      </a>
-                    )}
+  </a>
+)}
+
+                    
 
                     {/* UPLOAD / REPLACE */}
                     <label className="bg-purple-600 hover:bg-purple-700 transition-all text-white px-4 py-2 rounded-xl text-sm font-semibold flex items-center gap-2 cursor-pointer">
