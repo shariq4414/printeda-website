@@ -13,8 +13,8 @@ import {
   Upload,
   Eye,
   Plus,
-  Download,
   Trash2,
+  Pencil,
   Package2,
   Loader2,
   CheckCircle2,
@@ -772,7 +772,7 @@ export default function StaffPage() {
                   {/* DESIGN */}
                   <div>
 
-                    <div className="flex flex-wrap gap-2">
+                    <div className="flex items-center gap-2">
 
                       {/* VIEW */}
                       {order.design && (
@@ -780,43 +780,24 @@ export default function StaffPage() {
                         <a
                           href={order.design}
                           target="_blank"
-                          className="h-9 px-3 rounded-lg bg-zinc-900 hover:bg-black text-white text-sm flex items-center gap-2 transition-all"
+                          className="w-10 h-10 rounded-xl bg-blue-100 hover:bg-blue-200 flex items-center justify-center transition"
                         >
 
-                          <Eye size={14} />
-
-                          View
+                          <Eye
+                            size={18}
+                            className="text-blue-600"
+                          />
 
                         </a>
                       )}
 
-                      {/* DOWNLOAD */}
-                      {order.design && (
+                      {/* REPLACE */}
+                      <label className="w-10 h-10 rounded-xl bg-purple-100 hover:bg-purple-200 flex items-center justify-center cursor-pointer transition">
 
-                        <a
-                          href={`${order.design}?fl_attachment=true`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="h-9 px-3 rounded-lg border border-zinc-300 bg-white hover:bg-zinc-100 text-sm flex items-center gap-2 transition-all"
-                        >
-
-                          <Download size={14} />
-
-                          Download
-
-                        </a>
-                      )}
-
-                      {/* REPLACE / UPLOAD */}
-                      <label className="h-9 px-3 rounded-lg border border-zinc-300 bg-white hover:bg-zinc-100 text-sm flex items-center gap-2 cursor-pointer transition-all">
-
-                        <Upload size={14} />
-
-                        {
-                          order.design
-                            ? "Replace"
-                            : "Upload"
-                        }
+                        <Pencil
+                          size={18}
+                          className="text-purple-600"
+                        />
 
                         <input
                           type="file"
@@ -860,12 +841,6 @@ export default function StaffPage() {
                                 data.success
                               ) {
 
-                                alert(
-                                  order.design
-                                    ? "Design Replaced ✅"
-                                    : "Design Uploaded ✅"
-                                );
-
                                 fetchOrders();
 
                               } else {
@@ -875,13 +850,9 @@ export default function StaffPage() {
                                 );
                               }
 
-                            } catch (error: any) {
+                            } catch (error) {
 
                               console.log(error);
-
-                              alert(
-                                error.message
-                              );
                             }
                           }}
                         />
@@ -929,34 +900,22 @@ export default function StaffPage() {
                                 data.success
                               ) {
 
-                                alert(
-                                  "Design Deleted ✅"
-                                );
-
                                 fetchOrders();
 
-                              } else {
-
-                                alert(
-                                  "Delete Failed"
-                                );
                               }
 
                             } catch (error) {
 
                               console.log(error);
-
-                              alert(
-                                "Something went wrong"
-                              );
                             }
                           }}
-                          className="h-9 px-3 rounded-lg border border-red-200 text-red-500 hover:bg-red-50 text-sm flex items-center gap-2 transition-all"
+                          className="w-10 h-10 rounded-xl bg-red-100 hover:bg-red-200 flex items-center justify-center transition"
                         >
 
-                          <Trash2 size={14} />
-
-                          Delete
+                          <Trash2
+                            size={18}
+                            className="text-red-600"
+                          />
 
                         </button>
                       )}
