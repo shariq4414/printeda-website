@@ -890,17 +890,10 @@ export default function AdminPage() {
                 </option>
 
                 <option value="Designing">
-                  Designing
+                  Processing
                 </option>
 
-                <option value="Printing">
-                  Printing
-                </option>
-
-                <option value="Packaging">
-                  Packaging
-                </option>
-
+                                
                 <option value="Ready">
                   Ready
                 </option>
@@ -1044,18 +1037,12 @@ export default function AdminPage() {
                           Order Received
                         </option>
 
+                        
                         <option>
-                          Designing
+                          Processing
                         </option>
 
-                        <option>
-                          Printing
-                        </option>
-
-                        <option>
-                          Packaging
-                        </option>
-
+                        
                         <option>
                           Ready
                         </option>
