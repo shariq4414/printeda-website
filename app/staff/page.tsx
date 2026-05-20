@@ -711,14 +711,15 @@ export default function StaffPage() {
                   </div>
 
                   {/* DESIGN */}
-                  <div>
+                  <div className="flex items-center gap-2 flex-wrap">
 
-                    {order.design ? (
+                    {/* VIEW */}
+                    {order.design && (
 
                       <a
                         href={order.design}
                         target="_blank"
-                        className="bg-blue-600 hover:bg-blue-700 transition-all text-white px-4 py-2 rounded-xl text-sm font-semibold flex items-center gap-2 w-fit"
+                        className="bg-blue-600 hover:bg-blue-700 transition-all text-white px-4 py-2 rounded-xl text-sm font-semibold flex items-center gap-2"
                       >
 
                         <Eye size={16} />
@@ -726,88 +727,175 @@ export default function StaffPage() {
                         View
 
                       </a>
+                    )}
 
-                    ) : (
+                    {/* DOWNLOAD */}
+                    {order.design && (
 
-                      <label className="bg-purple-600 hover:bg-purple-700 transition-all text-white px-4 py-2 rounded-xl text-sm font-semibold flex items-center gap-2 cursor-pointer w-fit">
+                      <a
+                        href={order.design}
+                        download
+                        className="bg-green-600 hover:bg-green-700 transition-all text-white px-4 py-2 rounded-xl text-sm font-semibold"
+                      >
 
-                        <Upload size={16} />
+                        Download
 
-                        Upload
+                      </a>
+                    )}
 
-                        <input
-                          type="file"
-                          hidden
+                    {/* UPLOAD / REPLACE */}
+                    <label className="bg-purple-600 hover:bg-purple-700 transition-all text-white px-4 py-2 rounded-xl text-sm font-semibold flex items-center gap-2 cursor-pointer">
 
-                          onChange={async (e) => {
+                      <Upload size={16} />
 
-                            const file =
-                              e.target.files?.[0];
+                      {order.design
+                        ? "Replace"
+                        : "Upload"}
 
-                            if (!file) return;
+                      <input
+                        type="file"
+                        hidden
 
-                            const formData =
-                              new FormData();
+                        onChange={async (e) => {
 
-                            formData.append(
-                              "file",
-                              file
-                            );
+                          const file =
+                            e.target.files?.[0];
 
-                            formData.append(
-                              "orderId",
-                              order.orderId
-                            );
+                          if (!file) return;
 
-                            try {
+                          const formData =
+                            new FormData();
 
-                              const response =
-                                await fetch(
-                                  "/api/upload-design",
-                                  {
-                                    method: "POST",
-                                    body: formData,
-                                  }
-                                );
+                          formData.append(
+                            "file",
+                            file
+                          );
 
-                              const data =
-                                await response.json();
+                          formData.append(
+                            "orderId",
+                            order.orderId
+                          );
 
-                              console.log(
-                                "UPLOAD RESPONSE:",
-                                data
+                          try {
+
+                            const response =
+                              await fetch(
+                                "/api/upload-design",
+                                {
+                                  method: "POST",
+                                  body: formData,
+                                }
                               );
 
-                              if (
-                                data.success
-                              ) {
+                            const data =
+                              await response.json();
 
-                                alert(
-                                  "Design Uploaded 🚀"
-                                );
+                            console.log(
+                              "UPLOAD RESPONSE:",
+                              data
+                            );
 
-                                fetchOrders();
-
-                              } else {
-
-                                alert(
-                                  data.message ||
-                                  JSON.stringify(data)
-                                );
-                              }
-
-                            } catch (error: any) {
-
-                              console.log(error);
+                            if (
+                              data.success
+                            ) {
 
                               alert(
-                                error.message
+                                order.design
+                                  ? "Design Replaced ✅"
+                                  : "Design Uploaded ✅"
+                              );
+
+                              fetchOrders();
+
+                            } else {
+
+                              alert(
+                                data.message ||
+                                JSON.stringify(data)
                               );
                             }
-                          }}
-                        />
 
-                      </label>
+                          } catch (error: any) {
+
+                            console.log(error);
+
+                            alert(
+                              error.message
+                            );
+                          }
+                        }}
+                      />
+
+                    </label>
+
+                    {/* DELETE */}
+                    {order.design && (
+
+                      <button
+                        onClick={async () => {
+
+                          const confirmDelete =
+                            confirm(
+                              "Delete Design?"
+                            );
+
+                          if (!confirmDelete)
+                            return;
+
+                          try {
+
+                            const response =
+                              await fetch(
+                                `/api/orders/${order._id}`,
+                                {
+                                  method: "PATCH",
+
+                                  headers: {
+                                    "Content-Type":
+                                      "application/json",
+                                  },
+
+                                  body: JSON.stringify({
+                                    design: "",
+                                  }),
+                                }
+                              );
+
+                            const data =
+                              await response.json();
+
+                            if (
+                              data.success
+                            ) {
+
+                              alert(
+                                "Design Deleted ✅"
+                              );
+
+                              fetchOrders();
+
+                            } else {
+
+                              alert(
+                                "Delete Failed"
+                              );
+                            }
+
+                          } catch (error) {
+
+                            console.log(error);
+
+                            alert(
+                              "Something went wrong"
+                            );
+                          }
+                        }}
+                        className="bg-red-500 hover:bg-red-600 transition-all text-white px-4 py-2 rounded-xl text-sm font-semibold"
+                      >
+
+                        Delete
+
+                      </button>
                     )}
 
                   </div>
