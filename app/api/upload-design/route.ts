@@ -14,14 +14,8 @@ export async function POST(
 
   try {
 
-    // =========================
-    // CONNECT DATABASE
-    // =========================
     await connectDB();
 
-    // =========================
-    // GET FORM DATA
-    // =========================
     const formData =
       await req.formData();
 
@@ -54,22 +48,23 @@ export async function POST(
     }
 
     // =========================
-    // CLOUDINARY FORM DATA
+    // CLOUDINARY DATA
     // =========================
-    const cloudinaryData =
+    const cloudinaryForm =
       new FormData();
 
-    cloudinaryData.append(
+    cloudinaryForm.append(
       "file",
       file
     );
 
-    cloudinaryData.append(
+    cloudinaryForm.append(
       "upload_preset",
       "printeda"
     );
 
-    cloudinaryData.append(
+    // OPTIONAL FOLDER
+    cloudinaryForm.append(
       "folder",
       "printeda-orders"
     );
@@ -77,35 +72,36 @@ export async function POST(
     // =========================
     // UPLOAD TO CLOUDINARY
     // =========================
-    const uploadResponse =
+    const cloudinaryResponse =
       await fetch(
-        `https://api.cloudinary.com/v1_1/${process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME}/image/upload`,
+        "https://api.cloudinary.com/v1_1/dsxdkjl8h/auto/upload",
         {
           method: "POST",
-          body: cloudinaryData,
+          body: cloudinaryForm,
         }
       );
 
-    const uploadResult =
-      await uploadResponse.json();
+    const cloudinaryResult =
+      await cloudinaryResponse.json();
 
     console.log(
-      "CLOUDINARY RESPONSE:",
-      uploadResult
+      "CLOUDINARY RESULT:",
+      cloudinaryResult
     );
 
     // =========================
-    // CHECK UPLOAD
+    // FAILED
     // =========================
     if (
-      !uploadResult.secure_url
+      !cloudinaryResult.secure_url
     ) {
 
       return NextResponse.json(
         {
           success: false,
           message:
-            uploadResult.error
+            cloudinaryResult
+              ?.error
               ?.message ||
             "Cloudinary Upload Failed",
         },
@@ -116,7 +112,7 @@ export async function POST(
     }
 
     // =========================
-    // UPDATE ORDER
+    // UPDATE DATABASE
     // =========================
     const updatedOrder =
       await Order.findOneAndUpdate(
@@ -125,19 +121,14 @@ export async function POST(
         },
         {
           design:
-            uploadResult.secure_url,
+            cloudinaryResult.secure_url,
         },
         {
           new: true,
         }
       );
 
-    // =========================
-    // CHECK ORDER
-    // =========================
-    if (
-      !updatedOrder
-    ) {
+    if (!updatedOrder) {
 
       return NextResponse.json(
         {
@@ -156,12 +147,8 @@ export async function POST(
     // =========================
     return NextResponse.json({
       success: true,
-
       design:
-        uploadResult.secure_url,
-
-      order:
-        updatedOrder,
+        cloudinaryResult.secure_url,
     });
 
   } catch (error: any) {
@@ -174,13 +161,9 @@ export async function POST(
     return NextResponse.json(
       {
         success: false,
-
         message:
-          error.message ||
-          "Internal Server Error",
+          error.message,
       },
-      
-      
       {
         status: 500,
       }
