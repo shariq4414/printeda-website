@@ -9,19 +9,24 @@ import Order from "@/models/Order";
 export async function PATCH(
   req: Request,
   context: {
-    params: {
+    params: Promise<{
       id: string;
-    };
+    }>;
   }
 ) {
   try {
+
     await connectDB();
 
-    const body = await req.json();
+    const { id } =
+      await context.params;
+
+    const body =
+      await req.json();
 
     const updatedOrder =
       await Order.findByIdAndUpdate(
-        context.params.id,
+        id,
         body,
         {
           new: true,
@@ -54,17 +59,20 @@ export async function PATCH(
 export async function DELETE(
   req: Request,
   context: {
-    params: {
+    params: Promise<{
       id: string;
-    };
+    }>;
   }
 ) {
   try {
 
     await connectDB();
 
+    const { id } =
+      await context.params;
+
     await Order.findByIdAndDelete(
-      context.params.id
+      id
     );
 
     return NextResponse.json({
