@@ -92,6 +92,8 @@ export async function DELETE(
       {
         success: false,
       },
+      
+      
       {
         status: 500,
       }
