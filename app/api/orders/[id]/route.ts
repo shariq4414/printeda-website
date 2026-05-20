@@ -1,7 +1,11 @@
-import { NextResponse } from "next/server";
+import { NextResponse }
+from "next/server";
 
-import connectDB from "@/lib/mongodb";
-import Order from "@/models/Order";
+import connectDB
+from "@/lib/mongodb";
+
+import Order
+from "@/models/Order";
 
 // =========================
 // UPDATE ORDER
@@ -46,8 +50,6 @@ export async function PATCH(
     return NextResponse.json(
       {
         success: false,
-        message:
-          "Update Failed",
       },
       {
         status: 500,
@@ -89,8 +91,6 @@ export async function DELETE(
     return NextResponse.json(
       {
         success: false,
-        message:
-          "Delete Failed",
       },
       {
         status: 500,
