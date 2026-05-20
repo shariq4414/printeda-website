@@ -33,11 +33,7 @@ async function connectDB() {
 
     cached.promise =
       mongoose.connect(
-        MONGODB_URI,
-        {
-          dbName:
-            "printeda",
-        }
+        MONGODB_URI
       );
   }
 

@@ -104,9 +104,12 @@ export default function StaffPage() {
       const data =
         await response.json();
 
-      setOrders(
-        data.orders || []
-      );
+      if (data.success) {
+
+        setOrders(
+          data.orders || []
+        );
+      }
 
     } catch (error) {
 
@@ -143,8 +146,6 @@ export default function StaffPage() {
   // =========================
   const createOrder = async () => {
 
-    if (creating) return;
-
     try {
 
       setCreating(true);
@@ -156,8 +157,8 @@ export default function StaffPage() {
         )}`;
 
       const remaining =
-        formData.amount -
-        formData.paid;
+        Number(formData.amount) -
+        Number(formData.paid);
 
       const response =
         await fetch(
@@ -171,9 +172,37 @@ export default function StaffPage() {
             },
 
             body: JSON.stringify({
-              ...formData,
               orderId,
+
+              customerName:
+                formData.customerName,
+
+              phone:
+                formData.phone,
+
+              product:
+                formData.product,
+
+              quantity:
+                Number(
+                  formData.quantity
+                ),
+
+              amount:
+                Number(
+                  formData.amount
+                ),
+
+              paid:
+                Number(
+                  formData.paid
+                ),
+
               remaining,
+
+              status:
+                "Order Received",
+
               design: "",
             }),
           }
@@ -185,6 +214,7 @@ export default function StaffPage() {
       if (!data.success) {
 
         alert(
+          data.message ||
           "Failed To Create Order"
         );
 
@@ -223,7 +253,7 @@ Amount: ₹${formData.amount}
       );
 
       alert(
-        "Order Created Successfully"
+        "Order Created Successfully 🚀"
       );
 
       setShowModal(false);
@@ -289,83 +319,6 @@ Amount: ₹${formData.amount}
 
         fetchOrders();
 
-        let message = "";
-
-        if (
-          status ===
-          "Order Received"
-        ) {
-
-          message =
-            `Hello ${order.customerName},
-
-Your order ${order.orderId} has been received successfully 🚀
-
-- Printeda`;
-        }
-
-        if (
-          status ===
-          "Processing"
-        ) {
-
-          message =
-            `Hello ${order.customerName},
-
-Your order ${order.orderId} is now under processing 🎨
-
-- Printeda`;
-        }
-
-        if (
-          status ===
-          "Ready"
-        ) {
-
-          message =
-            `Hello ${order.customerName},
-
-Your order ${order.orderId} is READY for pickup ✅
-
-Please collect it from Printeda.
-
-- Printeda`;
-        }
-
-        if (
-          status ===
-          "Completed"
-        ) {
-
-          message =
-            `Hello ${order.customerName},
-
-Your order ${order.orderId} has been completed successfully ❤️
-
-Thank you for choosing Printeda.`;
-        }
-
-        // =========================
-        // SEND WHATSAPP
-        // =========================
-        await fetch(
-          "/api/send-whatsapp",
-          {
-            method: "POST",
-
-            headers: {
-              "Content-Type":
-                "application/json",
-            },
-
-            body: JSON.stringify({
-              phone:
-                order.phone,
-
-              message,
-            }),
-          }
-        );
       }
 
     } catch (error) {
@@ -449,16 +402,11 @@ Thank you for choosing Printeda.`;
 
     return (
 
-      <div className="min-h-screen bg-black text-white flex flex-col items-center justify-center p-5">
+      <div className="min-h-screen bg-black text-white flex flex-col items-center justify-center">
 
         <h1 className="text-6xl font-black">
           Access Denied ❌
         </h1>
-
-        <p className="text-zinc-400 mt-5 text-xl text-center">
-          You are not authorized
-          to access the staff panel.
-        </p>
 
       </div>
     );
@@ -504,6 +452,146 @@ Thank you for choosing Printeda.`;
 
       </div>
 
+      {/* ADD ORDER MODAL */}
+      {showModal && (
+
+        <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-5">
+
+          <div className="bg-white rounded-[35px] w-full max-w-2xl p-8">
+
+            <h2 className="text-4xl font-black mb-8">
+              Create Order 🚀
+            </h2>
+
+            <div className="grid md:grid-cols-2 gap-5">
+
+              <input
+                type="text"
+                placeholder="Customer Name"
+                value={formData.customerName}
+                onChange={(e) =>
+                  setFormData({
+                    ...formData,
+                    customerName:
+                      e.target.value,
+                  })
+                }
+                className="border-2 rounded-2xl px-5 py-4 outline-none"
+              />
+
+              <input
+                type="text"
+                placeholder="Phone Number"
+                value={formData.phone}
+                onChange={(e) =>
+                  setFormData({
+                    ...formData,
+                    phone:
+                      e.target.value,
+                  })
+                }
+                className="border-2 rounded-2xl px-5 py-4 outline-none"
+              />
+
+              <input
+                type="text"
+                placeholder="Product"
+                value={formData.product}
+                onChange={(e) =>
+                  setFormData({
+                    ...formData,
+                    product:
+                      e.target.value,
+                  })
+                }
+                className="border-2 rounded-2xl px-5 py-4 outline-none"
+              />
+
+              <input
+                type="number"
+                placeholder="Quantity"
+                value={formData.quantity}
+                onChange={(e) =>
+                  setFormData({
+                    ...formData,
+                    quantity:
+                      Number(
+                        e.target.value
+                      ),
+                  })
+                }
+                className="border-2 rounded-2xl px-5 py-4 outline-none"
+              />
+
+              <input
+                type="number"
+                placeholder="Amount"
+                value={formData.amount}
+                onChange={(e) =>
+                  setFormData({
+                    ...formData,
+                    amount:
+                      Number(
+                        e.target.value
+                      ),
+                  })
+                }
+                className="border-2 rounded-2xl px-5 py-4 outline-none"
+              />
+
+              <input
+                type="number"
+                placeholder="Paid"
+                value={formData.paid}
+                onChange={(e) =>
+                  setFormData({
+                    ...formData,
+                    paid:
+                      Number(
+                        e.target.value
+                      ),
+                  })
+                }
+                className="border-2 rounded-2xl px-5 py-4 outline-none"
+              />
+
+            </div>
+
+            {/* BUTTONS */}
+            <div className="flex gap-4 mt-8">
+
+              <button
+                onClick={createOrder}
+                disabled={creating}
+                className="flex-1 bg-black text-white py-4 rounded-2xl font-black"
+              >
+
+                {
+                  creating
+                    ? "Creating..."
+                    : "Create Order"
+                }
+
+              </button>
+
+              <button
+                onClick={() =>
+                  setShowModal(false)
+                }
+                className="flex-1 bg-zinc-200 py-4 rounded-2xl font-black"
+              >
+
+                Cancel
+
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+      )}
+
       {/* SEARCH */}
       <div className="p-6">
 
@@ -511,7 +599,7 @@ Thank you for choosing Printeda.`;
 
           <div className="flex flex-col md:flex-row gap-4">
 
-            {/* SEARCH BAR */}
+            {/* SEARCH */}
             <div className="flex items-center gap-4 flex-1 bg-zinc-100 rounded-2xl px-5">
 
               <Search className="text-zinc-500" />
@@ -580,7 +668,6 @@ Thank you for choosing Printeda.`;
 
                 <div className="grid md:grid-cols-4 gap-5">
 
-                  {/* ORDER ID */}
                   <div>
 
                     <p className="text-zinc-500">
@@ -593,7 +680,6 @@ Thank you for choosing Printeda.`;
 
                   </div>
 
-                  {/* CUSTOMER */}
                   <div>
 
                     <p className="text-zinc-500">
@@ -610,7 +696,6 @@ Thank you for choosing Printeda.`;
 
                   </div>
 
-                  {/* PRODUCT */}
                   <div>
 
                     <p className="text-zinc-500">
@@ -623,7 +708,6 @@ Thank you for choosing Printeda.`;
 
                   </div>
 
-                  {/* PAYMENT */}
                   <div>
 
                     <p className="text-zinc-500">
@@ -679,10 +763,9 @@ Thank you for choosing Printeda.`;
                   {order.design ? (
 
                     <a
-                      href={
-                        order.design
-                      }
+                      href={order.design}
                       target="_blank"
+                      download
                       className="bg-blue-600 text-white px-6 py-4 rounded-2xl font-black flex items-center gap-2"
                     >
 
@@ -694,16 +777,76 @@ Thank you for choosing Printeda.`;
 
                   ) : (
 
-                    <button
-                      className="bg-purple-600 text-white px-6 py-4 rounded-2xl font-black flex items-center gap-2"
-                    >
+                    <label className="bg-purple-600 text-white px-6 py-4 rounded-2xl font-black flex items-center gap-2 cursor-pointer">
 
                       <Upload size={18} />
 
                       Upload Design
 
-                    </button>
+                      <input
+                        type="file"
+                        hidden
 
+                        onChange={async (e) => {
+
+                          const file =
+                            e.target.files?.[0];
+
+                          if (!file) return;
+
+                          const formData =
+                            new FormData();
+
+                          formData.append(
+                            "file",
+                            file
+                          );
+
+                          formData.append(
+                            "orderId",
+                            order.orderId
+                          );
+
+                          try {
+
+                            const response =
+                              await fetch(
+                                "/api/upload-design",
+                                {
+                                  method: "POST",
+                                  body: formData,
+                                }
+                              );
+
+                            const data =
+                              await response.json();
+
+                            if (
+                              data.success
+                            ) {
+
+                              alert(
+                                "Design Uploaded 🚀"
+                              );
+
+                              fetchOrders();
+
+                            } else {
+
+                              alert(
+                                "Upload Failed"
+                              );
+                            }
+
+                          } catch (error) {
+
+                            console.log(error);
+
+                          }
+                        }}
+                      />
+
+                    </label>
                   )}
 
                 </div>

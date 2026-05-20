@@ -20,20 +20,21 @@ export async function GET() {
 
     return NextResponse.json({
       success: true,
-      totalOrders:
-        orders.length,
       orders,
     });
 
-  } catch (error) {
+  } catch (error: any) {
 
-    console.log(error);
+    console.log(
+      "GET ORDER ERROR:",
+      error
+    );
 
     return NextResponse.json(
       {
         success: false,
         message:
-          "Failed to fetch orders",
+          error.message,
       },
       {
         status: 500,
@@ -56,8 +57,33 @@ export async function POST(
     const body =
       await req.json();
 
+    // =========================
+    // VALIDATION
+    // =========================
+    if (
+      !body.customerName ||
+      !body.phone ||
+      !body.product
+    ) {
+
+      return NextResponse.json(
+        {
+          success: false,
+          message:
+            "Missing Required Fields",
+        },
+        {
+          status: 400,
+        }
+      );
+    }
+
+    // =========================
+    // CREATE ORDER
+    // =========================
     const order =
       await Order.create({
+
         orderId:
           body.orderId,
 
@@ -71,19 +97,28 @@ export async function POST(
           body.product,
 
         quantity:
-          body.quantity,
+          Number(
+            body.quantity
+          ) || 1,
 
         amount:
-          body.amount,
+          Number(
+            body.amount
+          ) || 0,
 
         paid:
-          body.paid,
+          Number(
+            body.paid
+          ) || 0,
 
         remaining:
-          body.remaining,
+          Number(
+            body.remaining
+          ) || 0,
 
         status:
-          body.status,
+          body.status ||
+          "Order Received",
 
         design:
           body.design || "",
@@ -91,20 +126,21 @@ export async function POST(
 
     return NextResponse.json({
       success: true,
-      message:
-        "Order Created Successfully 🚀",
       order,
     });
 
-  } catch (error) {
+  } catch (error: any) {
 
-    console.log(error);
+    console.log(
+      "CREATE ORDER ERROR:",
+      error
+    );
 
     return NextResponse.json(
       {
         success: false,
         message:
-          "Failed to create order",
+          error.message,
       },
       {
         status: 500,

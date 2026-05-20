@@ -8,10 +8,12 @@ import Order from "@/models/Order";
 // =========================
 export async function PATCH(
   req: Request,
-  context: {
-    params: Promise<{
+  {
+    params,
+  }: {
+    params: {
       id: string;
-    }>;
+    };
   }
 ) {
 
@@ -19,15 +21,12 @@ export async function PATCH(
 
     await connectDB();
 
-    const { id } =
-      await context.params;
-
     const body =
       await req.json();
 
     const updatedOrder =
       await Order.findByIdAndUpdate(
-        id,
+        params.id,
         body,
         {
           new: true,
@@ -36,7 +35,8 @@ export async function PATCH(
 
     return NextResponse.json({
       success: true,
-      order: updatedOrder,
+      order:
+        updatedOrder,
     });
 
   } catch (error) {
@@ -46,6 +46,8 @@ export async function PATCH(
     return NextResponse.json(
       {
         success: false,
+        message:
+          "Update Failed",
       },
       {
         status: 500,
@@ -59,10 +61,12 @@ export async function PATCH(
 // =========================
 export async function DELETE(
   req: Request,
-  context: {
-    params: Promise<{
+  {
+    params,
+  }: {
+    params: {
       id: string;
-    }>;
+    };
   }
 ) {
 
@@ -70,11 +74,8 @@ export async function DELETE(
 
     await connectDB();
 
-    const { id } =
-      await context.params;
-
     await Order.findByIdAndDelete(
-      id
+      params.id
     );
 
     return NextResponse.json({
@@ -88,6 +89,8 @@ export async function DELETE(
     return NextResponse.json(
       {
         success: false,
+        message:
+          "Delete Failed",
       },
       {
         status: 500,
