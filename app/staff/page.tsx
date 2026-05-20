@@ -13,7 +13,9 @@ import {
   Upload,
   Eye,
   Plus,
-  PackageCheck,
+  Download,
+  Trash2,
+  Package2,
   Loader2,
   CheckCircle2,
   Clock3,
@@ -85,26 +87,7 @@ export default function StaffPage() {
       quantity: 1,
       amount: 0,
       paid: 0,
-      status: "Order Received",
     });
-
-  // =========================
-  // STATUS COLORS
-  // =========================
-  const statusColors: any = {
-
-    "Order Received":
-      "bg-yellow-100 text-yellow-700",
-
-    Processing:
-      "bg-blue-100 text-blue-700",
-
-    Ready:
-      "bg-purple-100 text-purple-700",
-
-    Completed:
-      "bg-green-100 text-green-700",
-  };
 
   // =========================
   // FETCH ORDERS
@@ -256,7 +239,6 @@ export default function StaffPage() {
         quantity: 1,
         amount: 0,
         paid: 0,
-        status: "Order Received",
       });
 
       fetchOrders();
@@ -315,10 +297,6 @@ export default function StaffPage() {
     } catch (error) {
 
       console.log(error);
-
-      alert(
-        "Failed To Update Status"
-      );
     }
   };
 
@@ -365,8 +343,11 @@ export default function StaffPage() {
   if (!isLoaded) {
 
     return (
-      <div className="min-h-screen flex items-center justify-center text-5xl font-bold">
+
+      <div className="min-h-screen flex items-center justify-center text-4xl font-bold">
+
         Loading...
+
       </div>
     );
   }
@@ -396,7 +377,9 @@ export default function StaffPage() {
       <div className="min-h-screen bg-black text-white flex items-center justify-center">
 
         <h1 className="text-5xl font-bold">
+
           Access Denied ❌
+
         </h1>
 
       </div>
@@ -408,18 +391,22 @@ export default function StaffPage() {
     <div className="min-h-screen bg-zinc-100">
 
       {/* TOPBAR */}
-      <div className="sticky top-0 z-40 bg-black text-white border-b border-white/10">
+      <div className="bg-black text-white border-b border-zinc-800">
 
-        <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
 
           <div>
 
-            <h1 className="text-3xl font-bold">
+            <h1 className="text-3xl font-bold tracking-tight">
+
               Printeda Staff Panel
+
             </h1>
 
             <p className="text-zinc-400 text-sm mt-1">
+
               Manage Orders & Designs
+
             </p>
 
           </div>
@@ -430,7 +417,7 @@ export default function StaffPage() {
               onClick={() =>
                 setShowModal(true)
               }
-              className="bg-white text-black hover:bg-zinc-200 transition-all px-5 py-2.5 rounded-xl font-semibold flex items-center gap-2"
+              className="h-11 px-5 rounded-xl bg-white text-black font-semibold hover:bg-zinc-200 transition-all flex items-center gap-2"
             >
 
               <Plus size={18} />
@@ -483,7 +470,7 @@ export default function StaffPage() {
                   e.target.value
                 )
               }
-              className="border border-zinc-200 rounded-xl px-4 py-3 text-sm font-medium bg-white"
+              className="h-12 px-4 rounded-xl border border-zinc-200 bg-white text-sm font-medium outline-none"
             >
 
               <option value="All">
@@ -513,12 +500,14 @@ export default function StaffPage() {
         </div>
 
         {/* STATS */}
-        <div className="grid md:grid-cols-4 gap-4 mb-5">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-5">
 
           <div className="bg-white border border-zinc-200 rounded-2xl p-5">
+
             <div className="flex items-center justify-between">
 
               <div>
+
                 <p className="text-zinc-500 text-sm">
                   Total Orders
                 </p>
@@ -526,24 +515,31 @@ export default function StaffPage() {
                 <h2 className="text-4xl font-bold mt-2">
                   {orders.length}
                 </h2>
+
               </div>
 
               <div className="bg-blue-100 p-3 rounded-xl">
-                <PackageCheck className="text-blue-600" />
+
+                <Package2 className="text-blue-600" />
+
               </div>
 
             </div>
+
           </div>
 
           <div className="bg-white border border-zinc-200 rounded-2xl p-5">
+
             <div className="flex items-center justify-between">
 
               <div>
+
                 <p className="text-zinc-500 text-sm">
                   Processing
                 </p>
 
                 <h2 className="text-4xl font-bold text-blue-600 mt-2">
+
                   {
                     orders.filter(
                       (o) =>
@@ -551,25 +547,33 @@ export default function StaffPage() {
                         "Processing"
                     ).length
                   }
+
                 </h2>
+
               </div>
 
               <div className="bg-blue-100 p-3 rounded-xl">
+
                 <Loader2 className="text-blue-600" />
+
               </div>
 
             </div>
+
           </div>
 
           <div className="bg-white border border-zinc-200 rounded-2xl p-5">
+
             <div className="flex items-center justify-between">
 
               <div>
+
                 <p className="text-zinc-500 text-sm">
                   Ready
                 </p>
 
                 <h2 className="text-4xl font-bold text-purple-600 mt-2">
+
                   {
                     orders.filter(
                       (o) =>
@@ -577,25 +581,33 @@ export default function StaffPage() {
                         "Ready"
                     ).length
                   }
+
                 </h2>
+
               </div>
 
               <div className="bg-purple-100 p-3 rounded-xl">
+
                 <Clock3 className="text-purple-600" />
+
               </div>
 
             </div>
+
           </div>
 
           <div className="bg-white border border-zinc-200 rounded-2xl p-5">
+
             <div className="flex items-center justify-between">
 
               <div>
+
                 <p className="text-zinc-500 text-sm">
                   Completed
                 </p>
 
                 <h2 className="text-4xl font-bold text-green-600 mt-2">
+
                   {
                     orders.filter(
                       (o) =>
@@ -603,40 +615,77 @@ export default function StaffPage() {
                         "Completed"
                     ).length
                   }
+
                 </h2>
+
               </div>
 
               <div className="bg-green-100 p-3 rounded-xl">
+
                 <CheckCircle2 className="text-green-600" />
+
               </div>
 
             </div>
+
           </div>
 
         </div>
 
-        {/* ORDERS */}
-        <div className="space-y-3">
+        {/* TABLE */}
+        <div className="bg-white border border-zinc-200 rounded-2xl overflow-hidden">
 
-          {filteredOrders.map(
-            (order) => (
+          {/* HEADER */}
+          <div className="grid grid-cols-7 gap-4 px-5 py-4 bg-zinc-50 border-b border-zinc-200 text-sm font-semibold text-zinc-500">
 
-              <div
-                key={order._id}
-                className="bg-white border border-zinc-200 rounded-2xl px-5 py-4"
-              >
+            <div>Order</div>
 
-                <div className="grid grid-cols-7 items-center gap-4">
+            <div>Customer</div>
+
+            <div>Product</div>
+
+            <div>Payment</div>
+
+            <div>Status</div>
+
+            <div>Design</div>
+
+            <div>Progress</div>
+
+          </div>
+
+          {/* BODY */}
+          {loading ? (
+
+            <div className="p-10 text-center font-semibold">
+
+              Loading...
+
+            </div>
+
+          ) : (
+
+            filteredOrders.map(
+              (order) => (
+
+                <div
+                  key={order._id}
+                  className="grid grid-cols-7 gap-4 px-5 py-5 items-center border-b border-zinc-100 hover:bg-zinc-50 transition-all"
+                >
 
                   {/* ORDER */}
                   <div>
 
                     <p className="text-xs text-zinc-500">
+
                       Order ID
+
                     </p>
 
-                    <h2 className="font-bold text-lg">
+                    <h2 className="text-xl font-bold">
+
                       {order.orderId}
+
                     </h2>
 
                   </div>
@@ -644,12 +693,16 @@ export default function StaffPage() {
                   {/* CUSTOMER */}
                   <div>
 
-                    <p className="font-semibold">
+                    <p className="font-semibold text-lg">
+
                       {order.customerName}
+
                     </p>
 
                     <p className="text-sm text-zinc-500">
+
                       {order.phone}
+
                     </p>
 
                   </div>
@@ -657,8 +710,10 @@ export default function StaffPage() {
                   {/* PRODUCT */}
                   <div>
 
-                    <p className="font-semibold">
+                    <p className="font-semibold text-lg">
+
                       {order.product}
+
                     </p>
 
                   </div>
@@ -666,12 +721,16 @@ export default function StaffPage() {
                   {/* PAYMENT */}
                   <div>
 
-                    <p className="text-green-600 font-bold">
+                    <p className="text-green-600 font-bold text-xl">
+
                       ₹ {order.paid}
+
                     </p>
 
-                    <p className="text-xs text-red-500">
+                    <p className="text-sm text-red-500">
+
                       Remaining ₹ {order.remaining}
+
                     </p>
 
                   </div>
@@ -687,7 +746,7 @@ export default function StaffPage() {
                           e.target.value
                         )
                       }
-                      className="border border-zinc-200 rounded-xl px-3 py-2 text-sm font-medium bg-white outline-none"
+                      className="h-10 px-3 rounded-xl border border-zinc-200 bg-white text-sm font-medium outline-none"
                     >
 
                       <option>
@@ -711,203 +770,205 @@ export default function StaffPage() {
                   </div>
 
                   {/* DESIGN */}
-                  <div className="flex items-center gap-2 flex-wrap">
+                  <div>
 
-                    {/* VIEW */}
-                    {order.design && (
+                    <div className="flex flex-wrap gap-2">
 
-                      <a
-                        href={order.design}
-                        target="_blank"
-                        className="bg-blue-600 hover:bg-blue-700 transition-all text-white px-4 py-2 rounded-xl text-sm font-semibold flex items-center gap-2"
-                      >
+                      {/* VIEW */}
+                      {order.design && (
 
-                        <Eye size={16} />
+                        <a
+                          href={order.design}
+                          target="_blank"
+                          className="h-9 px-3 rounded-lg bg-zinc-900 hover:bg-black text-white text-sm flex items-center gap-2 transition-all"
+                        >
 
-                        View
+                          <Eye size={14} />
 
-                      </a>
-                    )}
-                    {/* DOWNLOAD */}
-{order.design && (
+                          View
 
-  <a
-    href={`${order.design}?fl_attachment=true`}
-    target="_blank"
-    rel="noopener noreferrer"
-    className="bg-green-600 hover:bg-green-700 transition-all text-white px-4 py-2 rounded-xl text-sm font-semibold"
-  >
+                        </a>
+                      )}
 
-    Download
+                      {/* DOWNLOAD */}
+                      {order.design && (
 
-  </a>
-)}
+                        <a
+                          href={`${order.design}?fl_attachment=true`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="h-9 px-3 rounded-lg border border-zinc-300 bg-white hover:bg-zinc-100 text-sm flex items-center gap-2 transition-all"
+                        >
 
-                    
+                          <Download size={14} />
 
-                    {/* UPLOAD / REPLACE */}
-                    <label className="bg-purple-600 hover:bg-purple-700 transition-all text-white px-4 py-2 rounded-xl text-sm font-semibold flex items-center gap-2 cursor-pointer">
+                          Download
 
-                      <Upload size={16} />
+                        </a>
+                      )}
 
-                      {order.design
-                        ? "Replace"
-                        : "Upload"}
+                      {/* REPLACE / UPLOAD */}
+                      <label className="h-9 px-3 rounded-lg border border-zinc-300 bg-white hover:bg-zinc-100 text-sm flex items-center gap-2 cursor-pointer transition-all">
 
-                      <input
-                        type="file"
-                        hidden
+                        <Upload size={14} />
 
-                        onChange={async (e) => {
+                        {
+                          order.design
+                            ? "Replace"
+                            : "Upload"
+                        }
 
-                          const file =
-                            e.target.files?.[0];
+                        <input
+                          type="file"
+                          hidden
 
-                          if (!file) return;
+                          onChange={async (e) => {
 
-                          const formData =
-                            new FormData();
+                            const file =
+                              e.target.files?.[0];
 
-                          formData.append(
-                            "file",
-                            file
-                          );
+                            if (!file) return;
 
-                          formData.append(
-                            "orderId",
-                            order.orderId
-                          );
+                            const formData =
+                              new FormData();
 
-                          try {
-
-                            const response =
-                              await fetch(
-                                "/api/upload-design",
-                                {
-                                  method: "POST",
-                                  body: formData,
-                                }
-                              );
-
-                            const data =
-                              await response.json();
-
-                            console.log(
-                              "UPLOAD RESPONSE:",
-                              data
+                            formData.append(
+                              "file",
+                              file
                             );
 
-                            if (
-                              data.success
-                            ) {
+                            formData.append(
+                              "orderId",
+                              order.orderId
+                            );
+
+                            try {
+
+                              const response =
+                                await fetch(
+                                  "/api/upload-design",
+                                  {
+                                    method: "POST",
+                                    body: formData,
+                                  }
+                                );
+
+                              const data =
+                                await response.json();
+
+                              if (
+                                data.success
+                              ) {
+
+                                alert(
+                                  order.design
+                                    ? "Design Replaced ✅"
+                                    : "Design Uploaded ✅"
+                                );
+
+                                fetchOrders();
+
+                              } else {
+
+                                alert(
+                                  data.message
+                                );
+                              }
+
+                            } catch (error: any) {
+
+                              console.log(error);
 
                               alert(
-                                order.design
-                                  ? "Design Replaced ✅"
-                                  : "Design Uploaded ✅"
-                              );
-
-                              fetchOrders();
-
-                            } else {
-
-                              alert(
-                                data.message ||
-                                JSON.stringify(data)
+                                error.message
                               );
                             }
+                          }}
+                        />
 
-                          } catch (error: any) {
+                      </label>
 
-                            console.log(error);
+                      {/* DELETE */}
+                      {order.design && (
 
-                            alert(
-                              error.message
-                            );
-                          }
-                        }}
-                      />
+                        <button
+                          onClick={async () => {
 
-                    </label>
-
-                    {/* DELETE */}
-                    {order.design && (
-
-                      <button
-                        onClick={async () => {
-
-                          const confirmDelete =
-                            confirm(
-                              "Delete Design?"
-                            );
-
-                          if (!confirmDelete)
-                            return;
-
-                          try {
-
-                            const response =
-                              await fetch(
-                                `/api/orders/${order._id}`,
-                                {
-                                  method: "PATCH",
-
-                                  headers: {
-                                    "Content-Type":
-                                      "application/json",
-                                  },
-
-                                  body: JSON.stringify({
-                                    design: "",
-                                  }),
-                                }
+                            const confirmDelete =
+                              confirm(
+                                "Delete Design?"
                               );
-
-                            const data =
-                              await response.json();
 
                             if (
-                              data.success
-                            ) {
+                              !confirmDelete
+                            ) return;
+
+                            try {
+
+                              const response =
+                                await fetch(
+                                  `/api/orders/${order._id}`,
+                                  {
+                                    method: "PATCH",
+
+                                    headers: {
+                                      "Content-Type":
+                                        "application/json",
+                                    },
+
+                                    body: JSON.stringify({
+                                      design: "",
+                                    }),
+                                  }
+                                );
+
+                              const data =
+                                await response.json();
+
+                              if (
+                                data.success
+                              ) {
+
+                                alert(
+                                  "Design Deleted ✅"
+                                );
+
+                                fetchOrders();
+
+                              } else {
+
+                                alert(
+                                  "Delete Failed"
+                                );
+                              }
+
+                            } catch (error) {
+
+                              console.log(error);
 
                               alert(
-                                "Design Deleted ✅"
-                              );
-
-                              fetchOrders();
-
-                            } else {
-
-                              alert(
-                                "Delete Failed"
+                                "Something went wrong"
                               );
                             }
+                          }}
+                          className="h-9 px-3 rounded-lg border border-red-200 text-red-500 hover:bg-red-50 text-sm flex items-center gap-2 transition-all"
+                        >
 
-                          } catch (error) {
+                          <Trash2 size={14} />
 
-                            console.log(error);
+                          Delete
 
-                            alert(
-                              "Something went wrong"
-                            );
-                          }
-                        }}
-                        className="bg-red-500 hover:bg-red-600 transition-all text-white px-4 py-2 rounded-xl text-sm font-semibold"
-                      >
+                        </button>
+                      )}
 
-                        Delete
-
-                      </button>
-                    )}
+                    </div>
 
                   </div>
 
-                  {/* BADGE */}
+                  {/* PROGRESS */}
                   <div>
 
-                    <div
-                      className={`px-3 py-1 rounded-full text-xs font-semibold w-fit ${statusColors[order.status]}`}
-                    >
+                    <div className="inline-flex px-3 py-1 rounded-full bg-green-100 text-green-700 text-sm font-semibold">
 
                       {order.status}
 
@@ -916,14 +977,155 @@ export default function StaffPage() {
                   </div>
 
                 </div>
-
-              </div>
+              )
             )
           )}
 
         </div>
 
       </div>
+
+      {/* MODAL */}
+      {showModal && (
+
+        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-5">
+
+          <div className="bg-white w-full max-w-2xl rounded-3xl p-8">
+
+            <h2 className="text-3xl font-bold mb-8">
+
+              Create Order
+
+            </h2>
+
+            <div className="grid md:grid-cols-2 gap-4">
+
+              <input
+                type="text"
+                placeholder="Customer Name"
+                value={formData.customerName}
+                onChange={(e) =>
+                  setFormData({
+                    ...formData,
+                    customerName:
+                      e.target.value,
+                  })
+                }
+                className="h-12 px-4 rounded-xl border border-zinc-200 outline-none"
+              />
+
+              <input
+                type="text"
+                placeholder="Phone Number"
+                value={formData.phone}
+                onChange={(e) =>
+                  setFormData({
+                    ...formData,
+                    phone:
+                      e.target.value,
+                  })
+                }
+                className="h-12 px-4 rounded-xl border border-zinc-200 outline-none"
+              />
+
+              <input
+                type="text"
+                placeholder="Product"
+                value={formData.product}
+                onChange={(e) =>
+                  setFormData({
+                    ...formData,
+                    product:
+                      e.target.value,
+                  })
+                }
+                className="h-12 px-4 rounded-xl border border-zinc-200 outline-none"
+              />
+
+              <input
+                type="number"
+                placeholder="Quantity"
+                value={formData.quantity}
+                onChange={(e) =>
+                  setFormData({
+                    ...formData,
+                    quantity:
+                      Number(
+                        e.target.value
+                      ),
+                  })
+                }
+                className="h-12 px-4 rounded-xl border border-zinc-200 outline-none"
+              />
+
+              <input
+                type="number"
+                placeholder="Amount"
+                value={formData.amount}
+                onChange={(e) =>
+                  setFormData({
+                    ...formData,
+                    amount:
+                      Number(
+                        e.target.value
+                      ),
+                  })
+                }
+                className="h-12 px-4 rounded-xl border border-zinc-200 outline-none"
+              />
+
+              <input
+                type="number"
+                placeholder="Paid"
+                value={formData.paid}
+                onChange={(e) =>
+                  setFormData({
+                    ...formData,
+                    paid:
+                      Number(
+                        e.target.value
+                      ),
+                  })
+                }
+                className="h-12 px-4 rounded-xl border border-zinc-200 outline-none"
+              />
+
+            </div>
+
+            {/* BUTTONS */}
+            <div className="flex gap-3 mt-8">
+
+              <button
+                onClick={createOrder}
+                disabled={creating}
+                className="flex-1 h-12 rounded-xl bg-black hover:bg-zinc-800 text-white font-semibold transition-all"
+              >
+
+                {
+                  creating
+                    ? "Creating..."
+                    : "Create Order"
+                }
+
+              </button>
+
+              <button
+                onClick={() =>
+                  setShowModal(false)
+                }
+                className="flex-1 h-12 rounded-xl bg-zinc-200 hover:bg-zinc-300 font-semibold transition-all"
+              >
+
+                Cancel
+
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+      )}
 
     </div>
   );
