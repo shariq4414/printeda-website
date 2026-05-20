@@ -1,36 +1,27 @@
-import { NextResponse }
-from "next/server";
+import { NextResponse } from "next/server";
 
-import connectDB
-from "@/lib/mongodb";
-
-import Order
-from "@/models/Order";
+import connectDB from "@/lib/mongodb";
+import Order from "@/models/Order";
 
 // =========================
 // UPDATE ORDER
 // =========================
 export async function PATCH(
   req: Request,
-  {
-    params,
-  }: {
+  context: {
     params: {
       id: string;
     };
   }
 ) {
-
   try {
-
     await connectDB();
 
-    const body =
-      await req.json();
+    const body = await req.json();
 
     const updatedOrder =
       await Order.findByIdAndUpdate(
-        params.id,
+        context.params.id,
         body,
         {
           new: true,
@@ -39,8 +30,7 @@ export async function PATCH(
 
     return NextResponse.json({
       success: true,
-      order:
-        updatedOrder,
+      order: updatedOrder,
     });
 
   } catch (error) {
@@ -63,21 +53,18 @@ export async function PATCH(
 // =========================
 export async function DELETE(
   req: Request,
-  {
-    params,
-  }: {
+  context: {
     params: {
       id: string;
     };
   }
 ) {
-
   try {
 
     await connectDB();
 
     await Order.findByIdAndDelete(
-      params.id
+      context.params.id
     );
 
     return NextResponse.json({
@@ -92,8 +79,6 @@ export async function DELETE(
       {
         success: false,
       },
-      
-      
       {
         status: 500,
       }
