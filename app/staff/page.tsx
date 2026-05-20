@@ -410,7 +410,7 @@ export default function StaffPage() {
       {/* TOPBAR */}
       <div className="sticky top-0 z-40 bg-black text-white border-b border-white/10">
 
-        <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
 
           <div>
 
@@ -448,14 +448,13 @@ export default function StaffPage() {
       </div>
 
       {/* MAIN */}
-      <div className="max-w-6xl mx-auto p-5">
+      <div className="max-w-7xl mx-auto p-5">
 
         {/* SEARCH */}
         <div className="bg-white border border-zinc-200 rounded-2xl p-4 mb-5">
 
           <div className="flex flex-col md:flex-row gap-4">
 
-            {/* SEARCH */}
             <div className="flex items-center gap-3 flex-1 bg-zinc-100 rounded-xl px-4">
 
               <Search
@@ -477,7 +476,6 @@ export default function StaffPage() {
 
             </div>
 
-            {/* FILTER */}
             <select
               value={statusFilter}
               onChange={(e) =>
@@ -518,11 +516,9 @@ export default function StaffPage() {
         <div className="grid md:grid-cols-4 gap-4 mb-5">
 
           <div className="bg-white border border-zinc-200 rounded-2xl p-5">
-
             <div className="flex items-center justify-between">
 
               <div>
-
                 <p className="text-zinc-500 text-sm">
                   Total Orders
                 </p>
@@ -530,33 +526,24 @@ export default function StaffPage() {
                 <h2 className="text-4xl font-bold mt-2">
                   {orders.length}
                 </h2>
-
               </div>
 
               <div className="bg-blue-100 p-3 rounded-xl">
-
-                <PackageCheck
-                  className="text-blue-600"
-                />
-
+                <PackageCheck className="text-blue-600" />
               </div>
 
             </div>
-
           </div>
 
           <div className="bg-white border border-zinc-200 rounded-2xl p-5">
-
             <div className="flex items-center justify-between">
 
               <div>
-
                 <p className="text-zinc-500 text-sm">
                   Processing
                 </p>
 
                 <h2 className="text-4xl font-bold text-blue-600 mt-2">
-
                   {
                     orders.filter(
                       (o) =>
@@ -564,35 +551,25 @@ export default function StaffPage() {
                         "Processing"
                     ).length
                   }
-
                 </h2>
-
               </div>
 
               <div className="bg-blue-100 p-3 rounded-xl">
-
-                <Loader2
-                  className="text-blue-600"
-                />
-
+                <Loader2 className="text-blue-600" />
               </div>
 
             </div>
-
           </div>
 
           <div className="bg-white border border-zinc-200 rounded-2xl p-5">
-
             <div className="flex items-center justify-between">
 
               <div>
-
                 <p className="text-zinc-500 text-sm">
                   Ready
                 </p>
 
                 <h2 className="text-4xl font-bold text-purple-600 mt-2">
-
                   {
                     orders.filter(
                       (o) =>
@@ -600,35 +577,25 @@ export default function StaffPage() {
                         "Ready"
                     ).length
                   }
-
                 </h2>
-
               </div>
 
               <div className="bg-purple-100 p-3 rounded-xl">
-
-                <Clock3
-                  className="text-purple-600"
-                />
-
+                <Clock3 className="text-purple-600" />
               </div>
 
             </div>
-
           </div>
 
           <div className="bg-white border border-zinc-200 rounded-2xl p-5">
-
             <div className="flex items-center justify-between">
 
               <div>
-
                 <p className="text-zinc-500 text-sm">
                   Completed
                 </p>
 
                 <h2 className="text-4xl font-bold text-green-600 mt-2">
-
                   {
                     orders.filter(
                       (o) =>
@@ -636,428 +603,237 @@ export default function StaffPage() {
                         "Completed"
                     ).length
                   }
-
                 </h2>
-
               </div>
 
               <div className="bg-green-100 p-3 rounded-xl">
-
-                <CheckCircle2
-                  className="text-green-600"
-                />
-
+                <CheckCircle2 className="text-green-600" />
               </div>
 
             </div>
-
           </div>
-
-        </div>
-
-        {/* TABLE HEADER */}
-        <div className="grid grid-cols-7 gap-4 px-5 py-3 text-sm font-semibold text-zinc-500">
-
-          <div>Order</div>
-          <div>Customer</div>
-          <div>Product</div>
-          <div>Payment</div>
-          <div>Status</div>
-          <div>Design</div>
-          <div>Progress</div>
 
         </div>
 
         {/* ORDERS */}
         <div className="space-y-3">
 
-          {loading ? (
+          {filteredOrders.map(
+            (order) => (
 
-            <div className="bg-white rounded-2xl p-10 text-center border border-zinc-200">
+              <div
+                key={order._id}
+                className="bg-white border border-zinc-200 rounded-2xl px-5 py-4"
+              >
 
-              <h2 className="text-2xl font-bold">
-                Loading Orders...
-              </h2>
+                <div className="grid grid-cols-7 items-center gap-4">
 
-            </div>
+                  {/* ORDER */}
+                  <div>
 
-          ) : filteredOrders.length === 0 ? (
+                    <p className="text-xs text-zinc-500">
+                      Order ID
+                    </p>
 
-            <div className="bg-white rounded-2xl p-10 text-center border border-zinc-200">
+                    <h2 className="font-bold text-lg">
+                      {order.orderId}
+                    </h2>
 
-              <h2 className="text-2xl font-bold">
-                No Orders Found
-              </h2>
+                  </div>
 
-            </div>
+                  {/* CUSTOMER */}
+                  <div>
 
-          ) : (
+                    <p className="font-semibold">
+                      {order.customerName}
+                    </p>
 
-            filteredOrders.map(
-              (order) => (
+                    <p className="text-sm text-zinc-500">
+                      {order.phone}
+                    </p>
 
-                <div
-                  key={order._id}
-                  className="bg-white border border-zinc-200 rounded-2xl px-5 py-4 hover:border-zinc-300 transition-all"
-                >
+                  </div>
 
-                  <div className="grid grid-cols-7 items-center gap-4">
+                  {/* PRODUCT */}
+                  <div>
 
-                    {/* ORDER ID */}
-                    <div>
+                    <p className="font-semibold">
+                      {order.product}
+                    </p>
 
-                      <p className="text-xs text-zinc-500">
-                        Order ID
-                      </p>
+                  </div>
 
-                      <h2 className="font-bold text-lg">
-                        {order.orderId}
-                      </h2>
+                  {/* PAYMENT */}
+                  <div>
 
-                    </div>
+                    <p className="text-green-600 font-bold">
+                      ₹ {order.paid}
+                    </p>
 
-                    {/* CUSTOMER */}
-                    <div>
+                    <p className="text-xs text-red-500">
+                      Remaining ₹ {order.remaining}
+                    </p>
 
-                      <p className="font-semibold">
-                        {order.customerName}
-                      </p>
+                  </div>
 
-                      <p className="text-sm text-zinc-500">
-                        {order.phone}
-                      </p>
+                  {/* STATUS */}
+                  <div>
 
-                    </div>
+                    <select
+                      value={order.status}
+                      onChange={(e) =>
+                        updateStatus(
+                          order,
+                          e.target.value
+                        )
+                      }
+                      className="border border-zinc-200 rounded-xl px-3 py-2 text-sm font-medium bg-white outline-none"
+                    >
 
-                    {/* PRODUCT */}
-                    <div>
+                      <option>
+                        Order Received
+                      </option>
 
-                      <p className="font-semibold">
-                        {order.product}
-                      </p>
+                      <option>
+                        Processing
+                      </option>
 
-                    </div>
+                      <option>
+                        Ready
+                      </option>
 
-                    {/* PAYMENT */}
-                    <div>
+                      <option>
+                        Completed
+                      </option>
 
-                      <p className="text-green-600 font-bold">
-                        ₹ {order.paid}
-                      </p>
+                    </select>
 
-                      <p className="text-xs text-red-500">
-                        Remaining ₹ {order.remaining}
-                      </p>
+                  </div>
 
-                    </div>
+                  {/* DESIGN */}
+                  <div>
 
-                    {/* STATUS */}
-                    <div>
+                    {order.design ? (
 
-                      <select
-                        value={order.status}
-                        onChange={(e) =>
-                          updateStatus(
-                            order,
-                            e.target.value
-                          )
-                        }
-                        className="border border-zinc-200 rounded-xl px-3 py-2 text-sm font-medium bg-white outline-none"
+                      <a
+                        href={order.design}
+                        target="_blank"
+                        className="bg-blue-600 hover:bg-blue-700 transition-all text-white px-4 py-2 rounded-xl text-sm font-semibold flex items-center gap-2 w-fit"
                       >
 
-                        <option>
-                          Order Received
-                        </option>
+                        <Eye size={16} />
 
-                        <option>
-                          Processing
-                        </option>
+                        View
 
-                        <option>
-                          Ready
-                        </option>
+                      </a>
 
-                        <option>
-                          Completed
-                        </option>
+                    ) : (
 
-                      </select>
+                      <label className="bg-purple-600 hover:bg-purple-700 transition-all text-white px-4 py-2 rounded-xl text-sm font-semibold flex items-center gap-2 cursor-pointer w-fit">
 
-                    </div>
+                        <Upload size={16} />
 
-                    {/* DESIGN */}
-                    <div>
+                        Upload
 
-                      {order.design ? (
+                        <input
+                          type="file"
+                          hidden
 
-                        <a
-                          href={order.design}
-                          target="_blank"
-                          className="bg-blue-600 hover:bg-blue-700 transition-all text-white px-4 py-2 rounded-xl text-sm font-semibold flex items-center gap-2 w-fit"
-                        >
+                          onChange={async (e) => {
 
-                          <Eye size={16} />
+                            const file =
+                              e.target.files?.[0];
 
-                          View
+                            if (!file) return;
 
-                        </a>
+                            const formData =
+                              new FormData();
 
-                      ) : (
+                            formData.append(
+                              "file",
+                              file
+                            );
 
-                        <label className="bg-purple-600 hover:bg-purple-700 transition-all text-white px-4 py-2 rounded-xl text-sm font-semibold flex items-center gap-2 cursor-pointer w-fit">
+                            formData.append(
+                              "orderId",
+                              order.orderId
+                            );
 
-                          <Upload size={16} />
+                            try {
 
-                          Upload
+                              const response =
+                                await fetch(
+                                  "/api/upload-design",
+                                  {
+                                    method: "POST",
+                                    body: formData,
+                                  }
+                                );
 
-                          <input
-                            type="file"
-                            hidden
+                              const data =
+                                await response.json();
 
-                            onChange={async (e) => {
-
-                              const file =
-                                e.target.files?.[0];
-
-                              if (!file) return;
-
-                              const formData =
-                                new FormData();
-
-                              formData.append(
-                                "file",
-                                file
+                              console.log(
+                                "UPLOAD RESPONSE:",
+                                data
                               );
 
-                              formData.append(
-                                "orderId",
-                                order.orderId
-                              );
+                              if (
+                                data.success
+                              ) {
 
-                              try {
+                                alert(
+                                  "Design Uploaded 🚀"
+                                );
 
-                                const response =
-                                  await fetch(
-                                    "/api/upload-design",
-                                    {
-                                      method: "POST",
-                                      body: formData,
-                                    }
-                                  );
+                                fetchOrders();
 
-                                const data =
-                                  await response.json();
+                              } else {
 
-                                if (
-                                  data.success
-                                ) {
-
-                                  alert(
-                                    "Design Uploaded 🚀"
-                                  );
-
-                                  fetchOrders();
-
-                                } else {
-
-                                  alert(
-                                    "Upload Failed"
-                                  );
-                                }
-
-                              } catch (error) {
-
-                                console.log(error);
-
+                                alert(
+                                  data.message ||
+                                  JSON.stringify(data)
+                                );
                               }
-                            }}
-                          />
 
-                        </label>
-                      )}
+                            } catch (error: any) {
 
-                    </div>
+                              console.log(error);
 
-                    {/* BADGE */}
-                    <div>
+                              alert(
+                                error.message
+                              );
+                            }
+                          }}
+                        />
 
-                      <div
-                        className={`px-3 py-1 rounded-full text-xs font-semibold w-fit ${statusColors[order.status]}`}
-                      >
+                      </label>
+                    )}
 
-                        {order.status}
+                  </div>
 
-                      </div>
+                  {/* BADGE */}
+                  <div>
+
+                    <div
+                      className={`px-3 py-1 rounded-full text-xs font-semibold w-fit ${statusColors[order.status]}`}
+                    >
+
+                      {order.status}
 
                     </div>
 
                   </div>
 
                 </div>
-              )
+
+              </div>
             )
           )}
 
         </div>
 
       </div>
-
-      {/* ADD ORDER MODAL */}
-      {showModal && (
-
-        <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-5">
-
-          <div className="bg-white rounded-3xl w-full max-w-2xl p-8 border border-zinc-200">
-
-            <h2 className="text-3xl font-bold mb-2">
-              Create Order
-            </h2>
-
-            <p className="text-zinc-500 mb-6">
-              Add a new order for Printeda
-            </p>
-
-            <div className="grid md:grid-cols-2 gap-4">
-
-              <input
-                type="text"
-                placeholder="Customer Name"
-                value={formData.customerName}
-                onChange={(e) =>
-                  setFormData({
-                    ...formData,
-                    customerName:
-                      e.target.value,
-                  })
-                }
-                className="border border-zinc-200 bg-zinc-50 rounded-xl px-4 py-3 outline-none"
-              />
-
-              <input
-                type="text"
-                placeholder="Phone Number"
-                value={formData.phone}
-                onChange={(e) =>
-                  setFormData({
-                    ...formData,
-                    phone:
-                      e.target.value,
-                  })
-                }
-                className="border border-zinc-200 bg-zinc-50 rounded-xl px-4 py-3 outline-none"
-              />
-
-              <input
-                type="text"
-                placeholder="Product"
-                value={formData.product}
-                onChange={(e) =>
-                  setFormData({
-                    ...formData,
-                    product:
-                      e.target.value,
-                  })
-                }
-                className="border border-zinc-200 bg-zinc-50 rounded-xl px-4 py-3 outline-none"
-              />
-
-              <input
-                type="number"
-                placeholder="Quantity"
-                value={formData.quantity}
-                onChange={(e) =>
-                  setFormData({
-                    ...formData,
-                    quantity:
-                      Number(
-                        e.target.value
-                      ),
-                  })
-                }
-                className="border border-zinc-200 bg-zinc-50 rounded-xl px-4 py-3 outline-none"
-              />
-
-              <input
-                type="number"
-                placeholder="Amount"
-                value={formData.amount}
-                onChange={(e) =>
-                  setFormData({
-                    ...formData,
-                    amount:
-                      Number(
-                        e.target.value
-                      ),
-                  })
-                }
-                className="border border-zinc-200 bg-zinc-50 rounded-xl px-4 py-3 outline-none"
-              />
-
-              <input
-                type="number"
-                placeholder="Paid"
-                value={formData.paid}
-                onChange={(e) =>
-                  setFormData({
-                    ...formData,
-                    paid:
-                      Number(
-                        e.target.value
-                      ),
-                  })
-                }
-                className="border border-zinc-200 bg-zinc-50 rounded-xl px-4 py-3 outline-none"
-              />
-
-            </div>
-
-            {/* REMAINING */}
-            <div className="mt-5 bg-red-50 border border-red-100 rounded-2xl p-4">
-
-              <p className="text-sm text-zinc-500">
-                Remaining Payment
-              </p>
-
-              <h2 className="text-3xl font-bold text-red-500 mt-1">
-                ₹ {formData.amount - formData.paid}
-              </h2>
-
-            </div>
-
-            {/* BUTTONS */}
-            <div className="flex gap-4 mt-6">
-
-              <button
-                onClick={createOrder}
-                disabled={creating}
-                className="flex-1 bg-black hover:bg-zinc-800 transition-all text-white py-3 rounded-xl font-semibold"
-              >
-
-                {
-                  creating
-                    ? "Creating..."
-                    : "Create Order"
-                }
-
-              </button>
-
-              <button
-                onClick={() =>
-                  setShowModal(false)
-                }
-                className="flex-1 bg-zinc-200 hover:bg-zinc-300 transition-all py-3 rounded-xl font-semibold"
-              >
-
-                Cancel
-
-              </button>
-
-            </div>
-
-          </div>
-
-        </div>
-      )}
 
     </div>
   );
