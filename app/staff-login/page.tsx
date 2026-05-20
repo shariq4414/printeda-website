@@ -30,7 +30,7 @@ export default function StaffLoginPage() {
         <div className="p-6 flex justify-center">
 
           <SignIn
-            routing="hash"
+           
             forceRedirectUrl="/staff"
           />
 

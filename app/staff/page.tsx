@@ -54,7 +54,7 @@ export default function StaffPage() {
   // ALLOWED EMAILS
   // =========================
   const allowedEmails = [
-    
+    "hello.printeda@gmail.com",
     "staff.printeda@gmail.com",
   ];
 
