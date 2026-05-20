@@ -1,16 +1,27 @@
+export const runtime = "nodejs";
+
 import { NextResponse } from "next/server";
 
 import connectDB from "@/lib/mongodb";
 import Order from "@/models/Order";
 
+// =========================
+// UPLOAD DESIGN
+// =========================
 export async function POST(
   req: Request
 ) {
 
   try {
 
+    // =========================
+    // CONNECT DATABASE
+    // =========================
     await connectDB();
 
+    // =========================
+    // GET FORM DATA
+    // =========================
     const formData =
       await req.formData();
 
@@ -18,37 +29,39 @@ export async function POST(
       formData.get("file") as File;
 
     const orderId =
-      formData.get("orderId");
+      formData.get(
+        "orderId"
+      ) as string;
 
-    if (!file || !orderId) {
+    // =========================
+    // VALIDATION
+    // =========================
+    if (
+      !file ||
+      !orderId
+    ) {
 
-      return NextResponse.json({
-        success: false,
-        message: "Missing file or orderId",
-      });
+      return NextResponse.json(
+        {
+          success: false,
+          message:
+            "Missing file or orderId",
+        },
+        {
+          status: 400,
+        }
+      );
     }
 
     // =========================
-    // CONVERT FILE
-    // =========================
-    const bytes =
-      await file.arrayBuffer();
-
-    const buffer =
-      Buffer.from(bytes);
-
-    // =========================
-    // CREATE FORM DATA
+    // CLOUDINARY FORM DATA
     // =========================
     const cloudinaryData =
       new FormData();
 
     cloudinaryData.append(
       "file",
-
-      new Blob([buffer]),
-
-      file.name
+      file
     );
 
     cloudinaryData.append(
@@ -77,40 +90,78 @@ export async function POST(
       await uploadResponse.json();
 
     console.log(
-      "CLOUDINARY:",
+      "CLOUDINARY RESPONSE:",
       uploadResult
     );
 
+    // =========================
+    // CHECK UPLOAD
+    // =========================
     if (
       !uploadResult.secure_url
     ) {
 
-      return NextResponse.json({
-        success: false,
-        message:
-          uploadResult.error
-            ?.message ||
-          "Cloudinary Upload Failed",
-      });
+      return NextResponse.json(
+        {
+          success: false,
+          message:
+            uploadResult.error
+              ?.message ||
+            "Cloudinary Upload Failed",
+        },
+        {
+          status: 500,
+        }
+      );
     }
 
     // =========================
     // UPDATE ORDER
     // =========================
-    await Order.findOneAndUpdate(
-      {
-        orderId,
-      },
-      {
-        design:
-          uploadResult.secure_url,
-      }
-    );
+    const updatedOrder =
+      await Order.findOneAndUpdate(
+        {
+          orderId,
+        },
+        {
+          design:
+            uploadResult.secure_url,
+        },
+        {
+          new: true,
+        }
+      );
 
+    // =========================
+    // CHECK ORDER
+    // =========================
+    if (
+      !updatedOrder
+    ) {
+
+      return NextResponse.json(
+        {
+          success: false,
+          message:
+            "Order Not Found",
+        },
+        {
+          status: 404,
+        }
+      );
+    }
+
+    // =========================
+    // SUCCESS
+    // =========================
     return NextResponse.json({
       success: true,
+
       design:
         uploadResult.secure_url,
+
+      order:
+        updatedOrder,
     });
 
   } catch (error: any) {
@@ -123,8 +174,10 @@ export async function POST(
     return NextResponse.json(
       {
         success: false,
+
         message:
-          error.message,
+          error.message ||
+          "Internal Server Error",
       },
       {
         status: 500,
