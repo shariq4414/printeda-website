@@ -14,9 +14,9 @@ import {
   Eye,
   Plus,
   PackageCheck,
-  Clock3,
-  CheckCircle2,
   Loader2,
+  CheckCircle2,
+  Clock3,
 } from "lucide-react";
 
 // =========================
@@ -94,16 +94,16 @@ export default function StaffPage() {
   const statusColors: any = {
 
     "Order Received":
-      "bg-yellow-100 text-yellow-700 border-yellow-200",
+      "bg-yellow-100 text-yellow-700",
 
     Processing:
-      "bg-blue-100 text-blue-700 border-blue-200",
+      "bg-blue-100 text-blue-700",
 
     Ready:
-      "bg-purple-100 text-purple-700 border-purple-200",
+      "bg-purple-100 text-purple-700",
 
     Completed:
-      "bg-green-100 text-green-700 border-green-200",
+      "bg-green-100 text-green-700",
   };
 
   // =========================
@@ -365,7 +365,7 @@ export default function StaffPage() {
   if (!isLoaded) {
 
     return (
-      <div className="min-h-screen flex items-center justify-center text-5xl font-black">
+      <div className="min-h-screen flex items-center justify-center text-5xl font-bold">
         Loading...
       </div>
     );
@@ -393,9 +393,9 @@ export default function StaffPage() {
 
     return (
 
-      <div className="min-h-screen bg-black text-white flex flex-col items-center justify-center">
+      <div className="min-h-screen bg-black text-white flex items-center justify-center">
 
-        <h1 className="text-6xl font-black">
+        <h1 className="text-5xl font-bold">
           Access Denied ❌
         </h1>
 
@@ -405,32 +405,32 @@ export default function StaffPage() {
 
   return (
 
-    <div className="min-h-screen bg-gradient-to-br from-zinc-100 via-white to-zinc-200">
+    <div className="min-h-screen bg-zinc-100">
 
       {/* TOPBAR */}
-      <div className="sticky top-0 z-40 bg-black/90 backdrop-blur-xl border-b border-white/10 text-white px-8 py-5">
+      <div className="sticky top-0 z-40 bg-black text-white border-b border-white/10">
 
-        <div className="max-w-7xl mx-auto flex items-center justify-between">
+        <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
 
           <div>
 
-            <h1 className="text-4xl md:text-5xl font-black">
+            <h1 className="text-3xl font-bold">
               Printeda Staff Panel
             </h1>
 
-            <p className="text-zinc-400 mt-2">
+            <p className="text-zinc-400 text-sm mt-1">
               Manage Orders & Designs
             </p>
 
           </div>
 
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3">
 
             <button
               onClick={() =>
                 setShowModal(true)
               }
-              className="bg-white text-black hover:scale-105 transition-all duration-300 px-6 py-3 rounded-2xl font-black flex items-center gap-2 shadow-xl"
+              className="bg-white text-black hover:bg-zinc-200 transition-all px-5 py-2.5 rounded-xl font-semibold flex items-center gap-2"
             >
 
               <Plus size={18} />
@@ -448,17 +448,20 @@ export default function StaffPage() {
       </div>
 
       {/* MAIN */}
-      <div className="max-w-7xl mx-auto p-6">
+      <div className="max-w-6xl mx-auto p-5">
 
         {/* SEARCH */}
-        <div className="bg-white/80 backdrop-blur-xl rounded-[30px] shadow-[0_10px_40px_rgba(0,0,0,0.08)] border border-white p-5 mb-8">
+        <div className="bg-white border border-zinc-200 rounded-2xl p-4 mb-5">
 
           <div className="flex flex-col md:flex-row gap-4">
 
             {/* SEARCH */}
-            <div className="flex items-center gap-4 flex-1 bg-zinc-100 rounded-2xl px-5">
+            <div className="flex items-center gap-3 flex-1 bg-zinc-100 rounded-xl px-4">
 
-              <Search className="text-zinc-500" />
+              <Search
+                size={18}
+                className="text-zinc-500"
+              />
 
               <input
                 type="text"
@@ -469,7 +472,7 @@ export default function StaffPage() {
                     e.target.value
                   )
                 }
-                className="w-full bg-transparent outline-none py-4 text-lg"
+                className="w-full bg-transparent outline-none py-3 text-sm"
               />
 
             </div>
@@ -482,7 +485,7 @@ export default function StaffPage() {
                   e.target.value
                 )
               }
-              className="border rounded-2xl px-5 py-4 font-semibold bg-white"
+              className="border border-zinc-200 rounded-xl px-4 py-3 text-sm font-medium bg-white"
             >
 
               <option value="All">
@@ -512,43 +515,48 @@ export default function StaffPage() {
         </div>
 
         {/* STATS */}
-        <div className="grid md:grid-cols-4 gap-5 mb-8">
+        <div className="grid md:grid-cols-4 gap-4 mb-5">
 
-          <div className="bg-white/80 backdrop-blur-xl rounded-[30px] p-6 shadow-xl">
+          <div className="bg-white border border-zinc-200 rounded-2xl p-5">
 
             <div className="flex items-center justify-between">
 
               <div>
 
-                <p className="text-zinc-500 font-semibold">
+                <p className="text-zinc-500 text-sm">
                   Total Orders
                 </p>
 
-                <h2 className="text-5xl font-black mt-3">
+                <h2 className="text-4xl font-bold mt-2">
                   {orders.length}
                 </h2>
 
               </div>
 
-              <div className="bg-blue-100 p-4 rounded-2xl">
-                <PackageCheck className="text-blue-600" />
+              <div className="bg-blue-100 p-3 rounded-xl">
+
+                <PackageCheck
+                  className="text-blue-600"
+                />
+
               </div>
 
             </div>
 
           </div>
 
-          <div className="bg-white/80 backdrop-blur-xl rounded-[30px] p-6 shadow-xl">
+          <div className="bg-white border border-zinc-200 rounded-2xl p-5">
 
             <div className="flex items-center justify-between">
 
               <div>
 
-                <p className="text-zinc-500 font-semibold">
+                <p className="text-zinc-500 text-sm">
                   Processing
                 </p>
 
-                <h2 className="text-5xl font-black text-blue-600 mt-3">
+                <h2 className="text-4xl font-bold text-blue-600 mt-2">
+
                   {
                     orders.filter(
                       (o) =>
@@ -556,29 +564,35 @@ export default function StaffPage() {
                         "Processing"
                     ).length
                   }
+
                 </h2>
 
               </div>
 
-              <div className="bg-blue-100 p-4 rounded-2xl">
-                <Loader2 className="text-blue-600" />
+              <div className="bg-blue-100 p-3 rounded-xl">
+
+                <Loader2
+                  className="text-blue-600"
+                />
+
               </div>
 
             </div>
 
           </div>
 
-          <div className="bg-white/80 backdrop-blur-xl rounded-[30px] p-6 shadow-xl">
+          <div className="bg-white border border-zinc-200 rounded-2xl p-5">
 
             <div className="flex items-center justify-between">
 
               <div>
 
-                <p className="text-zinc-500 font-semibold">
+                <p className="text-zinc-500 text-sm">
                   Ready
                 </p>
 
-                <h2 className="text-5xl font-black text-purple-600 mt-3">
+                <h2 className="text-4xl font-bold text-purple-600 mt-2">
+
                   {
                     orders.filter(
                       (o) =>
@@ -586,29 +600,35 @@ export default function StaffPage() {
                         "Ready"
                     ).length
                   }
+
                 </h2>
 
               </div>
 
-              <div className="bg-purple-100 p-4 rounded-2xl">
-                <Clock3 className="text-purple-600" />
+              <div className="bg-purple-100 p-3 rounded-xl">
+
+                <Clock3
+                  className="text-purple-600"
+                />
+
               </div>
 
             </div>
 
           </div>
 
-          <div className="bg-white/80 backdrop-blur-xl rounded-[30px] p-6 shadow-xl">
+          <div className="bg-white border border-zinc-200 rounded-2xl p-5">
 
             <div className="flex items-center justify-between">
 
               <div>
 
-                <p className="text-zinc-500 font-semibold">
+                <p className="text-zinc-500 text-sm">
                   Completed
                 </p>
 
-                <h2 className="text-5xl font-black text-green-600 mt-3">
+                <h2 className="text-4xl font-bold text-green-600 mt-2">
+
                   {
                     orders.filter(
                       (o) =>
@@ -616,12 +636,17 @@ export default function StaffPage() {
                         "Completed"
                     ).length
                   }
+
                 </h2>
 
               </div>
 
-              <div className="bg-green-100 p-4 rounded-2xl">
-                <CheckCircle2 className="text-green-600" />
+              <div className="bg-green-100 p-3 rounded-xl">
+
+                <CheckCircle2
+                  className="text-green-600"
+                />
+
               </div>
 
             </div>
@@ -630,14 +655,27 @@ export default function StaffPage() {
 
         </div>
 
+        {/* TABLE HEADER */}
+        <div className="grid grid-cols-7 gap-4 px-5 py-3 text-sm font-semibold text-zinc-500">
+
+          <div>Order</div>
+          <div>Customer</div>
+          <div>Product</div>
+          <div>Payment</div>
+          <div>Status</div>
+          <div>Design</div>
+          <div>Progress</div>
+
+        </div>
+
         {/* ORDERS */}
-        <div className="grid gap-6">
+        <div className="space-y-3">
 
           {loading ? (
 
-            <div className="bg-white rounded-[35px] p-20 text-center shadow-xl">
+            <div className="bg-white rounded-2xl p-10 text-center border border-zinc-200">
 
-              <h2 className="text-4xl font-black">
+              <h2 className="text-2xl font-bold">
                 Loading Orders...
               </h2>
 
@@ -645,15 +683,11 @@ export default function StaffPage() {
 
           ) : filteredOrders.length === 0 ? (
 
-            <div className="bg-white rounded-[35px] p-20 text-center shadow-xl">
+            <div className="bg-white rounded-2xl p-10 text-center border border-zinc-200">
 
-              <h2 className="text-4xl font-black">
+              <h2 className="text-2xl font-bold">
                 No Orders Found
               </h2>
-
-              <p className="text-zinc-500 mt-3 text-lg">
-                Try changing search or filter
-              </p>
 
             </div>
 
@@ -664,202 +698,198 @@ export default function StaffPage() {
 
                 <div
                   key={order._id}
-                  className="bg-white/80 backdrop-blur-xl rounded-[32px] border border-white shadow-[0_10px_50px_rgba(0,0,0,0.08)] p-7 hover:scale-[1.01] transition-all duration-300"
+                  className="bg-white border border-zinc-200 rounded-2xl px-5 py-4 hover:border-zinc-300 transition-all"
                 >
 
-                  <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+                  <div className="grid grid-cols-7 items-center gap-4">
 
-                    {/* LEFT */}
-                    <div className="grid md:grid-cols-4 gap-8 flex-1">
+                    {/* ORDER ID */}
+                    <div>
 
-                      <div>
+                      <p className="text-xs text-zinc-500">
+                        Order ID
+                      </p>
 
-                        <p className="text-zinc-500 font-semibold">
-                          Order ID
-                        </p>
-
-                        <h2 className="text-3xl font-black mt-2">
-                          {order.orderId}
-                        </h2>
-
-                      </div>
-
-                      <div>
-
-                        <p className="text-zinc-500 font-semibold">
-                          Customer
-                        </p>
-
-                        <h2 className="font-black text-2xl mt-2">
-                          {order.customerName}
-                        </h2>
-
-                        <p className="text-zinc-500 mt-1">
-                          {order.phone}
-                        </p>
-
-                      </div>
-
-                      <div>
-
-                        <p className="text-zinc-500 font-semibold">
-                          Product
-                        </p>
-
-                        <h2 className="font-black text-2xl mt-2">
-                          {order.product}
-                        </h2>
-
-                      </div>
-
-                      <div>
-
-                        <p className="text-zinc-500 font-semibold">
-                          Payment
-                        </p>
-
-                        <h2 className="font-black text-2xl text-green-600 mt-2">
-                          ₹ {order.paid}
-                        </h2>
-
-                        <p className="text-red-500 font-semibold mt-1">
-                          Remaining ₹ {order.remaining}
-                        </p>
-
-                      </div>
+                      <h2 className="font-bold text-lg">
+                        {order.orderId}
+                      </h2>
 
                     </div>
 
-                    {/* STATUS BADGE */}
-                    <div
-                      className={`px-5 py-3 rounded-full border text-sm font-black w-fit ${statusColors[order.status]}`}
-                    >
-                      {order.status}
+                    {/* CUSTOMER */}
+                    <div>
+
+                      <p className="font-semibold">
+                        {order.customerName}
+                      </p>
+
+                      <p className="text-sm text-zinc-500">
+                        {order.phone}
+                      </p>
+
                     </div>
 
-                  </div>
+                    {/* PRODUCT */}
+                    <div>
 
-                  {/* ACTIONS */}
-                  <div className="mt-8 flex flex-col md:flex-row gap-4">
+                      <p className="font-semibold">
+                        {order.product}
+                      </p>
+
+                    </div>
+
+                    {/* PAYMENT */}
+                    <div>
+
+                      <p className="text-green-600 font-bold">
+                        ₹ {order.paid}
+                      </p>
+
+                      <p className="text-xs text-red-500">
+                        Remaining ₹ {order.remaining}
+                      </p>
+
+                    </div>
 
                     {/* STATUS */}
-                    <select
-                      value={order.status}
-                      onChange={(e) =>
-                        updateStatus(
-                          order,
-                          e.target.value
-                        )
-                      }
-                      className="border border-zinc-200 rounded-2xl px-5 py-4 font-bold bg-white"
-                    >
+                    <div>
 
-                      <option>
-                        Order Received
-                      </option>
-
-                      <option>
-                        Processing
-                      </option>
-
-                      <option>
-                        Ready
-                      </option>
-
-                      <option>
-                        Completed
-                      </option>
-
-                    </select>
-
-                    {/* DESIGN */}
-                    {order.design ? (
-
-                      <a
-                        href={order.design}
-                        target="_blank"
-                        className="bg-gradient-to-r from-blue-600 to-indigo-600 hover:scale-105 transition-all duration-300 text-white px-6 py-4 rounded-2xl font-black flex items-center gap-2 w-fit"
+                      <select
+                        value={order.status}
+                        onChange={(e) =>
+                          updateStatus(
+                            order,
+                            e.target.value
+                          )
+                        }
+                        className="border border-zinc-200 rounded-xl px-3 py-2 text-sm font-medium bg-white outline-none"
                       >
 
-                        <Eye size={18} />
+                        <option>
+                          Order Received
+                        </option>
 
-                        View Design
+                        <option>
+                          Processing
+                        </option>
 
-                      </a>
+                        <option>
+                          Ready
+                        </option>
 
-                    ) : (
+                        <option>
+                          Completed
+                        </option>
 
-                      <label className="bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:scale-105 transition-all duration-300 text-white px-6 py-4 rounded-2xl font-black flex items-center gap-2 cursor-pointer w-fit">
+                      </select>
 
-                        <Upload size={18} />
+                    </div>
 
-                        Upload Design
+                    {/* DESIGN */}
+                    <div>
 
-                        <input
-                          type="file"
-                          hidden
+                      {order.design ? (
 
-                          onChange={async (e) => {
+                        <a
+                          href={order.design}
+                          target="_blank"
+                          className="bg-blue-600 hover:bg-blue-700 transition-all text-white px-4 py-2 rounded-xl text-sm font-semibold flex items-center gap-2 w-fit"
+                        >
 
-                            const file =
-                              e.target.files?.[0];
+                          <Eye size={16} />
 
-                            if (!file) return;
+                          View
 
-                            const formData =
-                              new FormData();
+                        </a>
 
-                            formData.append(
-                              "file",
-                              file
-                            );
+                      ) : (
 
-                            formData.append(
-                              "orderId",
-                              order.orderId
-                            );
+                        <label className="bg-purple-600 hover:bg-purple-700 transition-all text-white px-4 py-2 rounded-xl text-sm font-semibold flex items-center gap-2 cursor-pointer w-fit">
 
-                            try {
+                          <Upload size={16} />
 
-                              const response =
-                                await fetch(
-                                  "/api/upload-design",
-                                  {
-                                    method: "POST",
-                                    body: formData,
-                                  }
-                                );
+                          Upload
 
-                              const data =
-                                await response.json();
+                          <input
+                            type="file"
+                            hidden
 
-                              if (
-                                data.success
-                              ) {
+                            onChange={async (e) => {
 
-                                alert(
-                                  "Design Uploaded 🚀"
-                                );
+                              const file =
+                                e.target.files?.[0];
 
-                                fetchOrders();
+                              if (!file) return;
 
-                              } else {
+                              const formData =
+                                new FormData();
 
-                                alert(
-                                  "Upload Failed"
-                                );
+                              formData.append(
+                                "file",
+                                file
+                              );
+
+                              formData.append(
+                                "orderId",
+                                order.orderId
+                              );
+
+                              try {
+
+                                const response =
+                                  await fetch(
+                                    "/api/upload-design",
+                                    {
+                                      method: "POST",
+                                      body: formData,
+                                    }
+                                  );
+
+                                const data =
+                                  await response.json();
+
+                                if (
+                                  data.success
+                                ) {
+
+                                  alert(
+                                    "Design Uploaded 🚀"
+                                  );
+
+                                  fetchOrders();
+
+                                } else {
+
+                                  alert(
+                                    "Upload Failed"
+                                  );
+                                }
+
+                              } catch (error) {
+
+                                console.log(error);
+
                               }
+                            }}
+                          />
 
-                            } catch (error) {
+                        </label>
+                      )}
 
-                              console.log(error);
+                    </div>
 
-                            }
-                          }}
-                        />
+                    {/* BADGE */}
+                    <div>
 
-                      </label>
-                    )}
+                      <div
+                        className={`px-3 py-1 rounded-full text-xs font-semibold w-fit ${statusColors[order.status]}`}
+                      >
+
+                        {order.status}
+
+                      </div>
+
+                    </div>
 
                   </div>
 
@@ -875,19 +905,19 @@ export default function StaffPage() {
       {/* ADD ORDER MODAL */}
       {showModal && (
 
-        <div className="fixed inset-0 bg-black/60 backdrop-blur-md z-50 flex items-center justify-center p-5">
+        <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-5">
 
-          <div className="bg-white/95 backdrop-blur-2xl rounded-[40px] w-full max-w-3xl p-10 shadow-[0_20px_100px_rgba(0,0,0,0.25)] border border-white">
+          <div className="bg-white rounded-3xl w-full max-w-2xl p-8 border border-zinc-200">
 
-            <h2 className="text-5xl font-black mb-3">
-              Create Order 🚀
+            <h2 className="text-3xl font-bold mb-2">
+              Create Order
             </h2>
 
-            <p className="text-zinc-500 text-lg mb-8">
-              Add a new customer order for Printeda
+            <p className="text-zinc-500 mb-6">
+              Add a new order for Printeda
             </p>
 
-            <div className="grid md:grid-cols-2 gap-5">
+            <div className="grid md:grid-cols-2 gap-4">
 
               <input
                 type="text"
@@ -900,7 +930,7 @@ export default function StaffPage() {
                       e.target.value,
                   })
                 }
-                className="border-2 border-zinc-200 bg-zinc-50 rounded-2xl px-5 py-4 outline-none focus:ring-2 focus:ring-black transition-all"
+                className="border border-zinc-200 bg-zinc-50 rounded-xl px-4 py-3 outline-none"
               />
 
               <input
@@ -914,7 +944,7 @@ export default function StaffPage() {
                       e.target.value,
                   })
                 }
-                className="border-2 border-zinc-200 bg-zinc-50 rounded-2xl px-5 py-4 outline-none focus:ring-2 focus:ring-black transition-all"
+                className="border border-zinc-200 bg-zinc-50 rounded-xl px-4 py-3 outline-none"
               />
 
               <input
@@ -928,7 +958,7 @@ export default function StaffPage() {
                       e.target.value,
                   })
                 }
-                className="border-2 border-zinc-200 bg-zinc-50 rounded-2xl px-5 py-4 outline-none focus:ring-2 focus:ring-black transition-all"
+                className="border border-zinc-200 bg-zinc-50 rounded-xl px-4 py-3 outline-none"
               />
 
               <input
@@ -944,7 +974,7 @@ export default function StaffPage() {
                       ),
                   })
                 }
-                className="border-2 border-zinc-200 bg-zinc-50 rounded-2xl px-5 py-4 outline-none focus:ring-2 focus:ring-black transition-all"
+                className="border border-zinc-200 bg-zinc-50 rounded-xl px-4 py-3 outline-none"
               />
 
               <input
@@ -960,7 +990,7 @@ export default function StaffPage() {
                       ),
                   })
                 }
-                className="border-2 border-zinc-200 bg-zinc-50 rounded-2xl px-5 py-4 outline-none focus:ring-2 focus:ring-black transition-all"
+                className="border border-zinc-200 bg-zinc-50 rounded-xl px-4 py-3 outline-none"
               />
 
               <input
@@ -976,31 +1006,31 @@ export default function StaffPage() {
                       ),
                   })
                 }
-                className="border-2 border-zinc-200 bg-zinc-50 rounded-2xl px-5 py-4 outline-none focus:ring-2 focus:ring-black transition-all"
+                className="border border-zinc-200 bg-zinc-50 rounded-xl px-4 py-3 outline-none"
               />
 
             </div>
 
             {/* REMAINING */}
-            <div className="mt-7 bg-red-50 border border-red-100 rounded-3xl p-5">
+            <div className="mt-5 bg-red-50 border border-red-100 rounded-2xl p-4">
 
-              <p className="text-zinc-500 font-semibold">
+              <p className="text-sm text-zinc-500">
                 Remaining Payment
               </p>
 
-              <h2 className="text-5xl font-black text-red-500 mt-2">
+              <h2 className="text-3xl font-bold text-red-500 mt-1">
                 ₹ {formData.amount - formData.paid}
               </h2>
 
             </div>
 
             {/* BUTTONS */}
-            <div className="flex gap-4 mt-8">
+            <div className="flex gap-4 mt-6">
 
               <button
                 onClick={createOrder}
                 disabled={creating}
-                className="flex-1 bg-gradient-to-r from-black to-zinc-700 hover:scale-105 transition-all duration-300 text-white py-5 rounded-2xl font-black shadow-xl"
+                className="flex-1 bg-black hover:bg-zinc-800 transition-all text-white py-3 rounded-xl font-semibold"
               >
 
                 {
@@ -1015,7 +1045,7 @@ export default function StaffPage() {
                 onClick={() =>
                   setShowModal(false)
                 }
-                className="flex-1 bg-zinc-200 hover:bg-zinc-300 transition-all py-5 rounded-2xl font-black"
+                className="flex-1 bg-zinc-200 hover:bg-zinc-300 transition-all py-3 rounded-xl font-semibold"
               >
 
                 Cancel
