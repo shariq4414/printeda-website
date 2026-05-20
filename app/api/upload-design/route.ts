@@ -24,49 +24,78 @@ export async function POST(
 
       return NextResponse.json({
         success: false,
-        message: "Missing Data",
+        message: "Missing file or orderId",
       });
     }
 
     // =========================
-    // CLOUDINARY UPLOAD
+    // CONVERT FILE
     // =========================
-    const data =
+    const bytes =
+      await file.arrayBuffer();
+
+    const buffer =
+      Buffer.from(bytes);
+
+    // =========================
+    // CREATE FORM DATA
+    // =========================
+    const cloudinaryData =
       new FormData();
 
-    data.append(
+    cloudinaryData.append(
       "file",
-      file
+
+      new Blob([buffer]),
+
+      file.name
     );
 
-    data.append(
+    cloudinaryData.append(
       "upload_preset",
       "printeda"
     );
 
-    const cloudinaryResponse =
+    cloudinaryData.append(
+      "folder",
+      "printeda-orders"
+    );
+
+    // =========================
+    // UPLOAD TO CLOUDINARY
+    // =========================
+    const uploadResponse =
       await fetch(
         `https://api.cloudinary.com/v1_1/${process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME}/image/upload`,
         {
           method: "POST",
-          body: data,
+          body: cloudinaryData,
         }
       );
 
-    const result =
-      await cloudinaryResponse.json();
+    const uploadResult =
+      await uploadResponse.json();
 
-    if (!result.secure_url) {
+    console.log(
+      "CLOUDINARY:",
+      uploadResult
+    );
+
+    if (
+      !uploadResult.secure_url
+    ) {
 
       return NextResponse.json({
         success: false,
         message:
+          uploadResult.error
+            ?.message ||
           "Cloudinary Upload Failed",
       });
     }
 
     // =========================
-    // SAVE TO DATABASE
+    // UPDATE ORDER
     // =========================
     await Order.findOneAndUpdate(
       {
@@ -74,23 +103,28 @@ export async function POST(
       },
       {
         design:
-          result.secure_url,
+          uploadResult.secure_url,
       }
     );
 
     return NextResponse.json({
       success: true,
       design:
-        result.secure_url,
+        uploadResult.secure_url,
     });
 
-  } catch (error) {
+  } catch (error: any) {
 
-    console.log(error);
+    console.log(
+      "UPLOAD ERROR:",
+      error
+    );
 
     return NextResponse.json(
       {
         success: false,
+        message:
+          error.message,
       },
       {
         status: 500,
