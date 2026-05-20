@@ -3,10 +3,10 @@
 import { useState } from "react";
 
 import {
-  CheckCheck,
   PackageCheck,
   LoaderCircle,
   Truck,
+  CheckCheck,
   Search,
 } from "lucide-react";
 
@@ -28,7 +28,9 @@ export default function TrackPage() {
 
     if (!orderId) {
 
-      alert("Enter Order ID");
+      alert(
+        "Enter Order ID"
+      );
 
       return;
     }
@@ -39,7 +41,7 @@ export default function TrackPage() {
 
       const response =
         await fetch(
-          `/api/track?orderId=${orderId}`
+          `/api/orders/search?orderId=${orderId}`
         );
 
       const data =
@@ -47,20 +49,26 @@ export default function TrackPage() {
 
       if (!data.success) {
 
-        alert("Order Not Found");
+        alert(
+          "Order Not Found"
+        );
 
         setOrder(null);
 
         return;
       }
 
-      setOrder(data.order);
+      setOrder(
+        data.order
+      );
 
     } catch (error) {
 
       console.log(error);
 
-      alert("Something went wrong");
+      alert(
+        "Something went wrong"
+      );
 
     } finally {
 
@@ -94,14 +102,20 @@ export default function TrackPage() {
     },
   ];
 
+  // =========================
+  // CURRENT STEP
+  // =========================
   const currentStep =
-    order
-      ? steps.findIndex(
-          (step) =>
-            step.name ===
-            order.status
-        )
-      : -1;
+    Math.max(
+      0,
+      order
+        ? steps.findIndex(
+            (step) =>
+              step.name ===
+              order.status
+          )
+        : 0
+    );
 
   return (
 
@@ -189,6 +203,7 @@ export default function TrackPage() {
 
                   <div className="grid grid-cols-2 gap-4">
 
+                    {/* CUSTOMER */}
                     <div className="bg-white rounded-2xl p-5 border border-zinc-200">
 
                       <p className="text-zinc-500 text-sm">
@@ -201,6 +216,7 @@ export default function TrackPage() {
 
                     </div>
 
+                    {/* PRODUCT */}
                     <div className="bg-white rounded-2xl p-5 border border-zinc-200">
 
                       <p className="text-zinc-500 text-sm">
@@ -213,6 +229,7 @@ export default function TrackPage() {
 
                     </div>
 
+                    {/* AMOUNT */}
                     <div className="bg-white rounded-2xl p-5 border border-zinc-200">
 
                       <p className="text-zinc-500 text-sm">
@@ -225,6 +242,7 @@ export default function TrackPage() {
 
                     </div>
 
+                    {/* REMAINING */}
                     <div className="bg-white rounded-2xl p-5 border border-zinc-200">
 
                       <p className="text-zinc-500 text-sm">
