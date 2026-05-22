@@ -9,18 +9,16 @@ import {
 } from "@clerk/nextjs";
 
 import {
-  LayoutDashboard,
-  ShoppingBag,
-  IndianRupee,
-  Wallet,
   Search,
-  Trash2,
-  Pencil,
-  MessageCircle,
-  Upload,
-  Eye,
-  PackageCheck,
   Plus,
+  Upload,
+  Pencil,
+  Trash2,
+  MessageCircle,
+  PackageCheck,
+  Clock3,
+  Loader2,
+  Wallet,
 } from "lucide-react";
 
 // =========================
@@ -38,18 +36,26 @@ interface OrderType {
   remaining: number;
   status: string;
   design?: string;
+  createdAt: string;
 }
 
 export default function AdminPage() {
 
   // =========================
-  // CLERK
+  // AUTH
   // =========================
   const {
     isLoaded,
     isSignedIn,
     user,
   } = useUser();
+
+  // =========================
+  // ALLOWED ADMINS
+  // =========================
+  const allowedEmails = [
+    "hello.printeda@gmail.com",
+  ];
 
   // =========================
   // STATES
@@ -60,9 +66,6 @@ export default function AdminPage() {
   const [loading, setLoading] =
     useState(true);
 
-  const [creating, setCreating] =
-    useState(false);
-
   const [search, setSearch] =
     useState("");
 
@@ -72,6 +75,12 @@ export default function AdminPage() {
   const [showModal, setShowModal] =
     useState(false);
 
+  const [creating, setCreating] =
+    useState(false);
+
+  // =========================
+  // FORM
+  // =========================
   const [formData, setFormData] =
     useState({
       customerName: "",
@@ -82,12 +91,6 @@ export default function AdminPage() {
       paid: 0,
       status: "Order Received",
     });
-
-  // =========================
-  // ADMIN EMAIL
-  // =========================
-  const adminEmail =
-    "hello.printeda@gmail.com";
 
   // =========================
   // FETCH ORDERS
@@ -109,9 +112,12 @@ export default function AdminPage() {
       const data =
         await response.json();
 
-      setOrders(
-        data.orders || []
-      );
+      if (data.success) {
+
+        setOrders(
+          data.orders || []
+        );
+      }
 
     } catch (error) {
 
@@ -125,7 +131,7 @@ export default function AdminPage() {
   };
 
   // =========================
-  // LOAD ORDERS
+  // LOAD DATA
   // =========================
   useEffect(() => {
 
@@ -148,8 +154,6 @@ export default function AdminPage() {
   // =========================
   const createOrder = async () => {
 
-    if (creating) return;
-
     try {
 
       setCreating(true);
@@ -161,8 +165,8 @@ export default function AdminPage() {
         )}`;
 
       const remaining =
-        formData.amount -
-        formData.paid;
+        Number(formData.amount) -
+        Number(formData.paid);
 
       const response =
         await fetch(
@@ -176,9 +180,38 @@ export default function AdminPage() {
             },
 
             body: JSON.stringify({
-              ...formData,
+
               orderId,
+
+              customerName:
+                formData.customerName,
+
+              phone:
+                formData.phone,
+
+              product:
+                formData.product,
+
+              quantity:
+                Number(
+                  formData.quantity
+                ),
+
+              amount:
+                Number(
+                  formData.amount
+                ),
+
+              paid:
+                Number(
+                  formData.paid
+                ),
+
               remaining,
+
+              status:
+                "Order Received",
+
               design: "",
             }),
           }
@@ -190,11 +223,16 @@ export default function AdminPage() {
       if (!data.success) {
 
         alert(
-          "Failed to create order"
+          data.message ||
+          "Failed To Create Order"
         );
 
         return;
       }
+
+      alert(
+        "Order Created 🚀"
+      );
 
       setShowModal(false);
 
@@ -215,12 +253,55 @@ export default function AdminPage() {
       console.log(error);
 
       alert(
-        "Something went wrong"
+        "Something Went Wrong"
       );
 
     } finally {
 
       setCreating(false);
+
+    }
+  };
+
+  // =========================
+  // UPDATE STATUS
+  // =========================
+  const updateStatus = async (
+    order: OrderType,
+    status: string
+  ) => {
+
+    try {
+
+      const response =
+        await fetch(
+          `/api/orders/${order._id}`,
+          {
+            method: "PATCH",
+
+            headers: {
+              "Content-Type":
+                "application/json",
+            },
+
+            body: JSON.stringify({
+              status,
+            }),
+          }
+        );
+
+      const data =
+        await response.json();
+
+      if (data.success) {
+
+        fetchOrders();
+
+      }
+
+    } catch (error) {
+
+      console.log(error);
 
     }
   };
@@ -252,270 +333,7 @@ export default function AdminPage() {
       const data =
         await response.json();
 
-      if (!data.success) {
-
-        alert(
-          "Delete Failed"
-        );
-
-        return;
-      }
-
-      fetchOrders();
-
-    } catch (error) {
-
-      console.log(error);
-
-      alert(
-        "Something went wrong"
-      );
-    }
-  };
-
-  // =========================
-  // EDIT PAYMENT
-  // =========================
-  const editPayment = async (
-    order: OrderType
-  ) => {
-
-    const paymentInput =
-      prompt(
-        "Enter New Payment"
-      );
-
-    if (
-      paymentInput === null
-    ) return;
-
-    const newPayment =
-      Number(paymentInput);
-
-    if (
-      isNaN(newPayment)
-    ) {
-
-      alert(
-        "Invalid Amount"
-      );
-
-      return;
-    }
-
-    try {
-
-      const updatedPaid =
-        order.paid +
-        newPayment;
-
-      const updatedRemaining =
-        order.amount -
-        updatedPaid;
-
-      const response =
-        await fetch(
-          `/api/orders/${order._id}`,
-          {
-            method: "PATCH",
-
-            headers: {
-              "Content-Type":
-                "application/json",
-            },
-
-            body: JSON.stringify({
-              paid:
-                updatedPaid,
-
-              remaining:
-                updatedRemaining <
-                0
-                  ? 0
-                  : updatedRemaining,
-
-              status:
-                updatedRemaining <=
-                0
-                  ? "Completed"
-                  : order.status,
-            }),
-          }
-        );
-
-      const data =
-        await response.json();
-
-      if (!data.success) {
-
-        alert(
-          "Update Failed"
-        );
-
-        return;
-      }
-
-      fetchOrders();
-
-    } catch (error) {
-
-      console.log(error);
-
-      alert(
-        "Something went wrong"
-      );
-    }
-  };
-
-  // =========================
-  // UPDATE STATUS
-  // =========================
-  const updateStatus = async (
-    id: string,
-    status: string
-  ) => {
-
-    try {
-
-      await fetch(
-        `/api/orders/${id}`,
-        {
-          method: "PATCH",
-
-          headers: {
-            "Content-Type":
-              "application/json",
-          },
-
-          body: JSON.stringify({
-            status,
-          }),
-        }
-      );
-
-      fetchOrders();
-
-    } catch (error) {
-
-      console.log(error);
-    }
-  };
-
-  // =========================
-  // UPLOAD DESIGN
-  // =========================
-  const uploadDesign = async (
-    order: OrderType
-  ) => {
-
-    const fileInput =
-      document.createElement(
-        "input"
-      );
-
-    fileInput.type = "file";
-
-    fileInput.accept =
-      "image/*";
-
-    fileInput.click();
-
-    fileInput.onchange =
-      async () => {
-
-        const file =
-          fileInput.files?.[0];
-
-        if (!file) return;
-
-        try {
-
-          const formData =
-            new FormData();
-
-          formData.append(
-            "file",
-            file
-          );
-
-          formData.append(
-            "orderId",
-            order.orderId
-          );
-
-          const response =
-            await fetch(
-              "/api/upload-design",
-              {
-                method: "POST",
-                body: formData,
-              }
-            );
-
-          const data =
-            await response.json();
-
-          if (!data.success) {
-
-            alert(
-              data.message
-            );
-
-            return;
-          }
-
-          fetchOrders();
-
-        } catch (error) {
-
-          console.log(error);
-
-          alert(
-            "Upload Failed"
-          );
-        }
-      };
-  };
-
-  // =========================
-  // DELETE DESIGN
-  // =========================
-  const deleteDesign = async (
-    order: OrderType
-  ) => {
-
-    const confirmDelete =
-      confirm(
-        "Delete Design?"
-      );
-
-    if (!confirmDelete) return;
-
-    try {
-
-      const response =
-        await fetch(
-          `/api/orders/${order._id}`,
-          {
-            method: "PATCH",
-
-            headers: {
-              "Content-Type":
-                "application/json",
-            },
-
-            body: JSON.stringify({
-              design: "",
-            }),
-          }
-        );
-
-      const data =
-        await response.json();
-
-      if (
-        data.success
-      ) {
+      if (data.success) {
 
         fetchOrders();
 
@@ -524,11 +342,12 @@ export default function AdminPage() {
     } catch (error) {
 
       console.log(error);
+
     }
   };
 
   // =========================
-  // SEARCH
+  // FILTERED ORDERS
   // =========================
   const filteredOrders =
     orders.filter((order) => {
@@ -565,27 +384,36 @@ export default function AdminPage() {
     });
 
   // =========================
-  // TOTALS
+  // STATS
   // =========================
   const totalRevenue =
     orders.reduce(
-      (acc, item) =>
-        acc + item.amount,
+      (
+        acc,
+        order
+      ) =>
+        acc + order.amount,
       0
     );
 
   const totalPaid =
     orders.reduce(
-      (acc, item) =>
-        acc + item.paid,
+      (
+        acc,
+        order
+      ) =>
+        acc + order.paid,
       0
     );
 
   const totalRemaining =
     orders.reduce(
-      (acc, item) =>
+      (
+        acc,
+        order
+      ) =>
         acc +
-        item.remaining,
+        order.remaining,
       0
     );
 
@@ -595,8 +423,11 @@ export default function AdminPage() {
   if (!isLoaded) {
 
     return (
-      <div className="min-h-screen flex items-center justify-center text-4xl font-bold">
-        Loading...
+
+      <div className="min-h-screen flex items-center justify-center">
+
+        <Loader2 className="animate-spin" />
+
       </div>
     );
   }
@@ -612,585 +443,627 @@ export default function AdminPage() {
   }
 
   // =========================
-  // ADMIN CHECK
+  // ACCESS CHECK
   // =========================
   if (
-    user?.primaryEmailAddress
-      ?.emailAddress !==
-    adminEmail
+    !allowedEmails.includes(
+      user?.primaryEmailAddress
+        ?.emailAddress || ""
+    )
   ) {
 
     return (
-      <div className="min-h-screen bg-black text-white flex items-center justify-center text-5xl font-bold">
+
+      <div className="min-h-screen bg-black text-white flex items-center justify-center text-4xl font-bold">
+
         Access Denied ❌
+
       </div>
     );
   }
 
   return (
 
-    <div className="min-h-screen bg-zinc-100 flex">
+    <div className="min-h-screen bg-zinc-100">
 
-      {/* SIDEBAR */}
-      <div className="w-60 bg-black text-white hidden lg:flex flex-col">
+      {/* HEADER */}
+      <div className="bg-black text-white px-8 py-6 flex items-center justify-between">
 
-        {/* LOGO */}
-        <div className="px-6 py-6 border-b border-zinc-800">
+        <div>
 
-          <h1 className="text-2xl font-bold">
+          <h1 className="text-5xl font-black">
             Printeda
           </h1>
 
-          <p className="text-zinc-500 text-sm mt-1">
+          <p className="text-zinc-400 mt-1">
             Admin Dashboard
           </p>
 
         </div>
 
-        {/* MENU */}
-        <div className="p-4 space-y-2">
+        <div className="flex items-center gap-4">
 
-          <div className="flex items-center gap-3 bg-white/10 px-4 py-2.5 rounded-xl text-[15px]">
+          <button
+            onClick={() =>
+              setShowModal(true)
+            }
+            className="bg-white text-black px-6 py-3 rounded-2xl font-bold flex items-center gap-2 hover:scale-105 transition"
+          >
 
-            <LayoutDashboard size={17} />
+            <Plus size={18} />
 
-            Dashboard
+            Add Order
 
-          </div>
+          </button>
 
-          <div className="flex items-center gap-3 hover:bg-white/10 px-4 py-2.5 rounded-xl text-[15px] transition-all cursor-pointer">
-
-            <ShoppingBag size={17} />
-
-            Orders
-
-          </div>
-
-          <div className="flex items-center gap-3 hover:bg-white/10 px-4 py-2.5 rounded-xl text-[15px] transition-all cursor-pointer">
-
-            <Wallet size={17} />
-
-            Payments
-
-          </div>
-
-          <div className="flex items-center gap-3 hover:bg-white/10 px-4 py-2.5 rounded-xl text-[15px] transition-all cursor-pointer">
-
-            <PackageCheck size={17} />
-
-            Tracking
-
-          </div>
+          <UserButton />
 
         </div>
 
       </div>
 
-      {/* MAIN */}
-      <div className="flex-1">
+      {/* ADD ORDER MODAL */}
+      {showModal && (
 
-        {/* TOPBAR */}
-        <div className="bg-white border-b border-zinc-200 px-6 py-4 flex items-center justify-between">
+        <div className="fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-5">
 
-          <div>
+          <div className="bg-white w-full max-w-2xl rounded-[30px] p-8">
 
-            <h1 className="text-2xl font-bold">
-              Dashboard
-            </h1>
+            <h2 className="text-4xl font-black mb-8">
+              Create Order 🚀
+            </h2>
 
-            <p className="text-zinc-500 text-sm mt-1">
+            <div className="grid md:grid-cols-2 gap-5">
 
-              Welcome back,
-              {" "}
-              {user?.firstName ||
-                "Admin"}
+              <input
+                type="text"
+                placeholder="Customer Name"
+                value={formData.customerName}
+                onChange={(e) =>
+                  setFormData({
+                    ...formData,
+                    customerName:
+                      e.target.value,
+                  })
+                }
+                className="border rounded-2xl px-5 py-4 outline-none"
+              />
 
-            </p>
+              <input
+                type="text"
+                placeholder="Phone Number"
+                value={formData.phone}
+                onChange={(e) =>
+                  setFormData({
+                    ...formData,
+                    phone:
+                      e.target.value,
+                  })
+                }
+                className="border rounded-2xl px-5 py-4 outline-none"
+              />
+
+              <input
+                type="text"
+                placeholder="Product"
+                value={formData.product}
+                onChange={(e) =>
+                  setFormData({
+                    ...formData,
+                    product:
+                      e.target.value,
+                  })
+                }
+                className="border rounded-2xl px-5 py-4 outline-none"
+              />
+
+              <input
+                type="number"
+                placeholder="Quantity"
+                value={formData.quantity}
+                onChange={(e) =>
+                  setFormData({
+                    ...formData,
+                    quantity:
+                      Number(
+                        e.target.value
+                      ),
+                  })
+                }
+                className="border rounded-2xl px-5 py-4 outline-none"
+              />
+
+              <input
+                type="number"
+                placeholder="Amount"
+                value={formData.amount}
+                onChange={(e) =>
+                  setFormData({
+                    ...formData,
+                    amount:
+                      Number(
+                        e.target.value
+                      ),
+                  })
+                }
+                className="border rounded-2xl px-5 py-4 outline-none"
+              />
+
+              <input
+                type="number"
+                placeholder="Paid"
+                value={formData.paid}
+                onChange={(e) =>
+                  setFormData({
+                    ...formData,
+                    paid:
+                      Number(
+                        e.target.value
+                      ),
+                  })
+                }
+                className="border rounded-2xl px-5 py-4 outline-none"
+              />
+
+            </div>
+
+            <div className="flex gap-4 mt-8">
+
+              <button
+                onClick={createOrder}
+                disabled={creating}
+                className="flex-1 bg-black text-white py-4 rounded-2xl font-bold"
+              >
+
+                {
+                  creating
+                    ? "Creating..."
+                    : "Create Order"
+                }
+
+              </button>
+
+              <button
+                onClick={() =>
+                  setShowModal(false)
+                }
+                className="flex-1 bg-zinc-200 py-4 rounded-2xl font-bold"
+              >
+
+                Cancel
+
+              </button>
+
+            </div>
 
           </div>
 
-          <div className="flex items-center gap-3">
+        </div>
+      )}
 
-            <button
-              onClick={() =>
-                setShowModal(true)
-              }
-              className="h-10 px-4 rounded-xl bg-black text-white hover:bg-zinc-800 transition-all flex items-center gap-2 text-sm font-medium"
-            >
+      {/* BODY */}
+      <div className="p-6">
 
-              <Plus size={17} />
+        {/* STATS */}
+        <div className="grid md:grid-cols-4 gap-5 mb-6">
 
-              Add Order
+          <div className="bg-white rounded-3xl p-6 flex items-center justify-between border">
 
-            </button>
+            <div>
 
-            <UserButton />
+              <p className="text-zinc-500">
+                Orders
+              </p>
+
+              <h2 className="text-5xl font-black mt-2">
+                {orders.length}
+              </h2>
+
+            </div>
+
+            <div className="w-16 h-16 rounded-2xl bg-blue-100 flex items-center justify-center">
+
+              <PackageCheck className="text-blue-600" />
+
+            </div>
+
+          </div>
+
+          <div className="bg-white rounded-3xl p-6 flex items-center justify-between border">
+
+            <div>
+
+              <p className="text-zinc-500">
+                Revenue
+              </p>
+
+              <h2 className="text-4xl font-black text-green-600 mt-2">
+                ₹ {totalRevenue}
+              </h2>
+
+            </div>
+
+            <div className="w-16 h-16 rounded-2xl bg-green-100 flex items-center justify-center">
+
+              <Wallet className="text-green-600" />
+
+            </div>
+
+          </div>
+
+          <div className="bg-white rounded-3xl p-6 flex items-center justify-between border">
+
+            <div>
+
+              <p className="text-zinc-500">
+                Paid
+              </p>
+
+              <h2 className="text-4xl font-black text-blue-600 mt-2">
+                ₹ {totalPaid}
+              </h2>
+
+            </div>
+
+            <div className="w-16 h-16 rounded-2xl bg-blue-100 flex items-center justify-center">
+
+              <Wallet className="text-blue-600" />
+
+            </div>
+
+          </div>
+
+          <div className="bg-white rounded-3xl p-6 flex items-center justify-between border">
+
+            <div>
+
+              <p className="text-zinc-500">
+                Remaining
+              </p>
+
+              <h2 className="text-4xl font-black text-red-500 mt-2">
+                ₹ {totalRemaining}
+              </h2>
+
+            </div>
+
+            <div className="w-16 h-16 rounded-2xl bg-red-100 flex items-center justify-center">
+
+              <Wallet className="text-red-500" />
+
+            </div>
 
           </div>
 
         </div>
 
-        {/* CONTENT */}
-        <div className="p-5 max-w-[1500px] mx-auto">
+        {/* SEARCH */}
+        <div className="bg-white rounded-3xl p-5 border mb-6 flex flex-col md:flex-row gap-4">
 
-          {/* STATS */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-5">
+          <div className="flex items-center gap-3 bg-zinc-100 rounded-2xl px-5 flex-1">
 
-            <div className="bg-white border border-zinc-200 rounded-2xl p-4">
+            <Search className="text-zinc-500" />
 
-              <div className="flex items-center justify-between">
+            <input
+              type="text"
+              placeholder="Search customer, order or phone..."
+              value={search}
+              onChange={(e) =>
+                setSearch(
+                  e.target.value
+                )
+              }
+              className="w-full bg-transparent outline-none py-4"
+            />
 
-                <div>
+          </div>
 
-                  <p className="text-zinc-500 text-sm">
-                    Orders
-                  </p>
+          <select
+            value={statusFilter}
+            onChange={(e) =>
+              setStatusFilter(
+                e.target.value
+              )
+            }
+            className="border rounded-2xl px-5 py-4"
+          >
 
-                  <h2 className="text-3xl font-bold mt-2">
-                    {orders.length}
-                  </h2>
+            <option value="All">
+              All Status
+            </option>
 
-                </div>
+            <option value="Order Received">
+              Order Received
+            </option>
 
-                <div className="bg-zinc-100 p-3 rounded-xl">
+            <option value="Processing">
+              Processing
+            </option>
 
-                  <ShoppingBag className="text-zinc-700" />
+            <option value="Ready">
+              Ready
+            </option>
 
-                </div>
+            <option value="Completed">
+              Completed
+            </option>
 
-              </div>
+          </select>
 
-            </div>
+        </div>
 
-            <div className="bg-white border border-zinc-200 rounded-2xl p-4">
+        {/* TABLE */}
+        <div className="bg-white rounded-3xl overflow-hidden border">
 
-              <div className="flex items-center justify-between">
+          <div className="overflow-x-auto">
 
-                <div>
+            <table className="w-full min-w-[1100px]">
 
-                  <p className="text-zinc-500 text-sm">
-                    Revenue
-                  </p>
+              <thead className="bg-zinc-50 border-b">
 
-                  <h2 className="text-3xl font-bold text-green-600 mt-2">
-                    ₹ {totalRevenue}
-                  </h2>
+                <tr className="text-left">
 
-                </div>
+                  <th className="px-6 py-5">
+                    Order
+                  </th>
 
-                <div className="bg-zinc-100 p-3 rounded-xl">
+                  <th>
+                    Customer
+                  </th>
 
-                  <IndianRupee className="text-zinc-700" />
+                  <th>
+                    Product
+                  </th>
 
-                </div>
+                  <th>
+                    Amount
+                  </th>
 
-              </div>
-
-            </div>
-
-            <div className="bg-white border border-zinc-200 rounded-2xl p-4">
-
-              <div className="flex items-center justify-between">
-
-                <div>
-
-                  <p className="text-zinc-500 text-sm">
+                  <th>
                     Paid
-                  </p>
+                  </th>
 
-                  <h2 className="text-3xl font-bold text-blue-600 mt-2">
-                    ₹ {totalPaid}
-                  </h2>
-
-                </div>
-
-                <div className="bg-zinc-100 p-3 rounded-xl">
-
-                  <Wallet className="text-zinc-700" />
-
-                </div>
-
-              </div>
-
-            </div>
-
-            <div className="bg-white border border-zinc-200 rounded-2xl p-4">
-
-              <div className="flex items-center justify-between">
-
-                <div>
-
-                  <p className="text-zinc-500 text-sm">
+                  <th>
                     Remaining
-                  </p>
+                  </th>
 
-                  <h2 className="text-3xl font-bold text-red-500 mt-2">
-                    ₹ {totalRemaining}
-                  </h2>
+                  <th>
+                    Status
+                  </th>
 
-                </div>
+                  <th>
+                    Design
+                  </th>
 
-                <div className="bg-zinc-100 p-3 rounded-xl">
+                  <th>
+                    Actions
+                  </th>
 
-                  <Wallet className="text-zinc-700" />
+                </tr>
 
-                </div>
+              </thead>
 
-              </div>
+              <tbody>
 
-            </div>
+                {filteredOrders.map(
+                  (order) => (
 
-          </div>
+                    <tr
+                      key={order._id}
+                      className="border-b"
+                    >
 
-          {/* SEARCH */}
-          <div className="bg-white border border-zinc-200 rounded-2xl p-4 mb-5">
+                      <td className="px-6 py-5">
 
-            <div className="flex flex-col md:flex-row gap-4">
+                        <p className="text-zinc-500 text-sm">
+                          Order ID
+                        </p>
 
-              <div className="flex items-center gap-3 flex-1 bg-zinc-100 rounded-xl px-4">
+                        <h2 className="font-black text-3xl">
+                          {order.orderId}
+                        </h2>
 
-                <Search
-                  size={17}
-                  className="text-zinc-500"
-                />
+                      </td>
 
-                <input
-                  type="text"
-                  placeholder="Search customer, order or phone..."
-                  value={search}
-                  onChange={(e) =>
-                    setSearch(
-                      e.target.value
-                    )
-                  }
-                  className="w-full bg-transparent outline-none py-3 text-sm"
-                />
+                      <td>
 
-              </div>
+                        <h2 className="font-bold text-xl">
+                          {order.customerName}
+                        </h2>
 
-              <select
-                value={statusFilter}
-                onChange={(e) =>
-                  setStatusFilter(
-                    e.target.value
-                  )
-                }
-                className="h-11 px-4 rounded-xl border border-zinc-200 bg-white text-sm outline-none"
-              >
+                        <p className="text-zinc-500">
+                          {order.phone}
+                        </p>
 
-                <option value="All">
-                  All Status
-                </option>
+                      </td>
 
-                <option value="Order Received">
-                  Order Received
-                </option>
-
-                <option value="Processing">
-                  Processing
-                </option>
-
-                <option value="Ready">
-                  Ready
-                </option>
-
-                <option value="Completed">
-                  Completed
-                </option>
-
-              </select>
-
-            </div>
-
-          </div>
-
-          {/* TABLE */}
-          <div className="bg-white border border-zinc-200 rounded-2xl overflow-hidden">
-
-            {/* HEADER */}
-            <div className="grid grid-cols-9 gap-4 px-5 py-4 bg-zinc-100/60 border-b border-zinc-200 text-sm font-semibold text-zinc-500">
-
-              <div>Order</div>
-
-              <div>Customer</div>
-
-              <div>Product</div>
-
-              <div>Amount</div>
-
-              <div>Paid</div>
-
-              <div>Remaining</div>
-
-              <div>Status</div>
-
-              <div>Design</div>
-
-              <div>Actions</div>
-
-            </div>
-
-            {/* BODY */}
-            {loading ? (
-
-              <div className="p-10 text-center font-semibold">
-
-                Loading...
-
-              </div>
-
-            ) : (
-
-              filteredOrders.map(
-                (order) => (
-
-                  <div
-                    key={order._id}
-                    className="grid grid-cols-9 gap-4 px-5 py-3 items-center border-b border-zinc-100 hover:bg-zinc-50 transition-all"
-                  >
-
-                    {/* ORDER */}
-                    <div>
-
-                      <p className="text-xs text-zinc-500">
-
-                        Order ID
-
-                      </p>
-
-                      <h2 className="font-bold text-base">
-
-                        {order.orderId}
-
-                      </h2>
-
-                    </div>
-
-                    {/* CUSTOMER */}
-                    <div>
-
-                      <p className="font-semibold text-sm">
-
-                        {order.customerName}
-
-                      </p>
-
-                      <p className="text-xs text-zinc-500">
-
-                        {order.phone}
-
-                      </p>
-
-                    </div>
-
-                    {/* PRODUCT */}
-                    <div>
-
-                      <p className="font-medium text-sm">
-
+                      <td className="font-semibold text-lg">
                         {order.product}
+                      </td>
 
-                      </p>
+                      <td className="font-bold">
+                        ₹ {order.amount}
+                      </td>
 
-                    </div>
+                      <td className="font-bold text-green-600">
+                        ₹ {order.paid}
+                      </td>
 
-                    {/* AMOUNT */}
-                    <div className="font-semibold text-sm">
+                      <td className="font-bold text-red-500">
+                        ₹ {order.remaining}
+                      </td>
 
-                      ₹ {order.amount}
+                      <td>
 
-                    </div>
+                        <select
+                          value={order.status}
+                          onChange={(e) =>
+                            updateStatus(
+                              order,
+                              e.target.value
+                            )
+                          }
+                          className="border rounded-2xl px-4 py-3"
+                        >
 
-                    {/* PAID */}
-                    <div className="text-green-600 font-semibold text-sm">
+                          <option>
+                            Order Received
+                          </option>
 
-                      ₹ {order.paid}
+                          <option>
+                            Processing
+                          </option>
 
-                    </div>
+                          <option>
+                            Ready
+                          </option>
 
-                    {/* REMAINING */}
-                    <div className="text-red-500 font-semibold text-sm">
+                          <option>
+                            Completed
+                          </option>
 
-                      ₹ {order.remaining}
+                        </select>
 
-                    </div>
+                      </td>
 
-                    {/* STATUS */}
-                    <div>
+                      <td>
 
-                      <select
-                        value={order.status}
-                        onChange={(e) =>
-                          updateStatus(
-                            order._id,
-                            e.target.value
-                          )
-                        }
-                        className="h-9 px-3 rounded-xl border border-zinc-200 bg-white text-sm outline-none"
-                      >
-
-                        <option>
-                          Order Received
-                        </option>
-
-                        <option>
-                          Processing
-                        </option>
-
-                        <option>
-                          Ready
-                        </option>
-
-                        <option>
-                          Completed
-                        </option>
-
-                      </select>
-
-                    </div>
-
-                    {/* DESIGN */}
-                    <div>
-
-                      <div className="flex items-center gap-2">
-
-                        {order.design && (
+                        {order.design ? (
 
                           <a
                             href={order.design}
                             target="_blank"
-                            className="w-9 h-9 rounded-xl bg-zinc-100 hover:bg-zinc-200 flex items-center justify-center transition"
+                            className="w-12 h-12 rounded-2xl bg-zinc-100 hover:bg-zinc-200 flex items-center justify-center transition"
                           >
 
-                            <Eye
-                              size={17}
-                              className="text-zinc-700"
-                            />
+                            <Upload size={20} />
 
                           </a>
-                        )}
 
-                        <button
-                          onClick={() =>
-                            uploadDesign(
-                              order
-                            )
-                          }
-                          className="w-9 h-9 rounded-xl bg-zinc-100 hover:bg-zinc-200 flex items-center justify-center transition"
-                        >
+                        ) : (
 
-                          {
-                            order.design ? (
+                          <label className="w-12 h-12 rounded-2xl bg-purple-100 hover:bg-purple-200 text-purple-700 flex items-center justify-center cursor-pointer transition">
 
-                              <Pencil
-                                size={17}
-                                className="text-zinc-700"
-                              />
+                            <Upload size={20} />
 
-                            ) : (
+                            <input
+                              type="file"
+                              hidden
 
-                              <Upload
-                                size={17}
-                                className="text-zinc-700"
-                              />
+                              onChange={async (e) => {
 
-                            )
-                          }
+                                const file =
+                                  e.target
+                                    .files?.[0];
 
-                        </button>
+                                if (!file)
+                                  return;
 
-                        {order.design && (
+                                const formData =
+                                  new FormData();
 
-                          <button
-                            onClick={() =>
-                              deleteDesign(
-                                order
-                              )
-                            }
-                            className="w-9 h-9 rounded-xl bg-zinc-100 hover:bg-red-100 flex items-center justify-center transition"
-                          >
+                                formData.append(
+                                  "file",
+                                  file
+                                );
 
-                            <Trash2
-                              size={17}
-                              className="text-red-500"
+                                formData.append(
+                                  "orderId",
+                                  order.orderId
+                                );
+
+                                try {
+
+                                  const response =
+                                    await fetch(
+                                      "/api/upload-design",
+                                      {
+                                        method:
+                                          "POST",
+
+                                        body:
+                                          formData,
+                                      }
+                                    );
+
+                                  const data =
+                                    await response.json();
+
+                                  if (
+                                    data.success
+                                  ) {
+
+                                    fetchOrders();
+
+                                  } else {
+
+                                    alert(
+                                      data.message
+                                    );
+                                  }
+
+                                } catch (error) {
+
+                                  console.log(
+                                    error
+                                  );
+
+                                }
+                              }}
                             />
 
-                          </button>
+                          </label>
                         )}
 
-                      </div>
+                      </td>
 
-                    </div>
+                      <td>
 
-                    {/* ACTIONS */}
-                    <div>
+                        <div className="flex items-center gap-3">
 
-                      <div className="flex items-center gap-2">
+                          {/* EDIT */}
+                          <button className="w-11 h-11 rounded-2xl bg-zinc-100 hover:bg-zinc-200 flex items-center justify-center">
 
-                        <button
-                          onClick={() =>
-                            editPayment(
-                              order
-                            )
-                          }
-                          className="w-9 h-9 rounded-xl bg-zinc-100 hover:bg-zinc-200 flex items-center justify-center transition"
-                        >
+                            <Pencil size={18} />
 
-                          <Pencil
-                            size={17}
-                            className="text-zinc-700"
-                          />
+                          </button>
 
-                        </button>
+                          {/* WHATSAPP */}
+                          <a
+                            href={`https://wa.me/91${order.phone}`}
+                            target="_blank"
+                            className="w-11 h-11 rounded-2xl bg-green-100 hover:bg-green-200 text-green-700 flex items-center justify-center"
+                          >
 
-                        <a
-                          href={`https://wa.me/91${order.phone.replace(/\D/g, "")}?text=${encodeURIComponent(
-`Your Order has been received
+                            <MessageCircle size={18} />
 
-Order ID: ${order.orderId}
-Product: ${order.product}
-Total Amount: ₹${order.amount}
-Paid: ₹${order.paid}
-Remaining: ₹${order.remaining}
+                          </a>
 
-Thank you for choosing Printeda`
-                          )}`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="w-9 h-9 rounded-xl bg-zinc-100 hover:bg-green-100 flex items-center justify-center transition"
-                        >
+                          {/* DELETE */}
+                          <button
+                            onClick={() =>
+                              deleteOrder(
+                                order._id
+                              )
+                            }
+                            className="w-11 h-11 rounded-2xl bg-red-100 hover:bg-red-200 text-red-600 flex items-center justify-center"
+                          >
 
-                          <MessageCircle
-                            size={17}
-                            className="text-green-600"
-                          />
+                            <Trash2 size={18} />
 
-                        </a>
+                          </button>
 
-                        <button
-                          onClick={() =>
-                            deleteOrder(
-                              order._id
-                            )
-                          }
-                          className="w-9 h-9 rounded-xl bg-zinc-100 hover:bg-red-100 flex items-center justify-center transition"
-                        >
+                        </div>
 
-                          <Trash2
-                            size={17}
-                            className="text-red-500"
-                          />
+                      </td>
 
-                        </button>
+                    </tr>
+                  )
+                )}
 
-                      </div>
+              </tbody>
 
-                    </div>
-
-                  </div>
-                )
-              )
-            )}
+            </table>
 
           </div>
 
