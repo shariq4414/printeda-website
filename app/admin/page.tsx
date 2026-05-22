@@ -19,7 +19,7 @@ import {
   MessageCircle,
   Upload,
   Eye,
-  PackageCheck,
+ PackageCheck,
   Plus,
 } from "lucide-react";
 
@@ -32,7 +32,7 @@ interface OrderType {
   customerName: string;
   phone: string;
   product: string;
-  quantity: number;
+ quantity: number;
   amount: number;
   paid: number;
   remaining: number;
@@ -40,6 +40,9 @@ interface OrderType {
   design?: string;
 }
 
+// =========================
+// PAGE
+// =========================
 export default function AdminPage() {
 
   // =========================
@@ -72,6 +75,9 @@ export default function AdminPage() {
   const [showModal, setShowModal] =
     useState(false);
 
+  // =========================
+  // FORM DATA
+  // =========================
   const [formData, setFormData] =
     useState({
       customerName: "",
@@ -109,9 +115,12 @@ export default function AdminPage() {
       const data =
         await response.json();
 
-      setOrders(
-        data.orders || []
-      );
+      if (data.success) {
+
+        setOrders(
+          data.orders || []
+        );
+      }
 
     } catch (error) {
 
@@ -148,6 +157,19 @@ export default function AdminPage() {
   // =========================
   const createOrder = async () => {
 
+    if (
+      !formData.customerName ||
+      !formData.phone ||
+      !formData.product
+    ) {
+
+      alert(
+        "Please Fill All Fields"
+      );
+
+      return;
+    }
+
     if (creating) return;
 
     try {
@@ -160,9 +182,17 @@ export default function AdminPage() {
           Math.random() * 900000
         )}`;
 
+      const amount =
+        Number(formData.amount);
+
+      const paid =
+        Number(formData.paid);
+
+      const quantity =
+        Number(formData.quantity);
+
       const remaining =
-        formData.amount -
-        formData.paid;
+        amount - paid;
 
       const response =
         await fetch(
@@ -176,9 +206,29 @@ export default function AdminPage() {
             },
 
             body: JSON.stringify({
-              ...formData,
+
               orderId,
+
+              customerName:
+                formData.customerName,
+
+              phone:
+                formData.phone,
+
+              product:
+                formData.product,
+
+              quantity,
+
+              amount,
+
+              paid,
+
               remaining,
+
+              status:
+                "Order Received",
+
               design: "",
             }),
           }
@@ -187,14 +237,24 @@ export default function AdminPage() {
       const data =
         await response.json();
 
+      console.log(
+        "CREATE ORDER:",
+        data
+      );
+
       if (!data.success) {
 
         alert(
-          "Failed to create order"
+          data.message ||
+          "Failed To Create Order"
         );
 
         return;
       }
+
+      alert(
+        "Order Created Successfully 🚀"
+      );
 
       setShowModal(false);
 
@@ -212,10 +272,13 @@ export default function AdminPage() {
 
     } catch (error) {
 
-      console.log(error);
+      console.log(
+        "CREATE ERROR:",
+        error
+      );
 
       alert(
-        "Something went wrong"
+        "Something Went Wrong"
       );
 
     } finally {
@@ -252,24 +315,51 @@ export default function AdminPage() {
       const data =
         await response.json();
 
-      if (!data.success) {
+      if (
+        data.success
+      ) {
 
-        alert(
-          "Delete Failed"
-        );
+        fetchOrders();
 
-        return;
       }
+
+    } catch (error) {
+
+      console.log(error);
+    }
+  };
+
+  // =========================
+  // UPDATE STATUS
+  // =========================
+  const updateStatus = async (
+    id: string,
+    status: string
+  ) => {
+
+    try {
+
+      await fetch(
+        `/api/orders/${id}`,
+        {
+          method: "PATCH",
+
+          headers: {
+            "Content-Type":
+              "application/json",
+          },
+
+          body: JSON.stringify({
+            status,
+          }),
+        }
+      );
 
       fetchOrders();
 
     } catch (error) {
 
       console.log(error);
-
-      alert(
-        "Something went wrong"
-      );
     }
   };
 
@@ -325,6 +415,7 @@ export default function AdminPage() {
             },
 
             body: JSON.stringify({
+
               paid:
                 updatedPaid,
 
@@ -346,54 +437,13 @@ export default function AdminPage() {
       const data =
         await response.json();
 
-      if (!data.success) {
+      if (
+        data.success
+      ) {
 
-        alert(
-          "Update Failed"
-        );
+        fetchOrders();
 
-        return;
       }
-
-      fetchOrders();
-
-    } catch (error) {
-
-      console.log(error);
-
-      alert(
-        "Something went wrong"
-      );
-    }
-  };
-
-  // =========================
-  // UPDATE STATUS
-  // =========================
-  const updateStatus = async (
-    id: string,
-    status: string
-  ) => {
-
-    try {
-
-      await fetch(
-        `/api/orders/${id}`,
-        {
-          method: "PATCH",
-
-          headers: {
-            "Content-Type":
-              "application/json",
-          },
-
-          body: JSON.stringify({
-            status,
-          }),
-        }
-      );
-
-      fetchOrders();
 
     } catch (error) {
 
@@ -430,15 +480,15 @@ export default function AdminPage() {
 
         try {
 
-          const formData =
+          const uploadData =
             new FormData();
 
-          formData.append(
+          uploadData.append(
             "file",
             file
           );
 
-          formData.append(
+          uploadData.append(
             "orderId",
             order.orderId
           );
@@ -448,7 +498,7 @@ export default function AdminPage() {
               "/api/upload-design",
               {
                 method: "POST",
-                body: formData,
+                body: uploadData,
               }
             );
 
@@ -528,7 +578,7 @@ export default function AdminPage() {
   };
 
   // =========================
-  // SEARCH
+  // FILTERED ORDERS
   // =========================
   const filteredOrders =
     orders.filter((order) => {
@@ -595,7 +645,7 @@ export default function AdminPage() {
   if (!isLoaded) {
 
     return (
-      <div className="min-h-screen flex items-center justify-center text-4xl font-bold">
+      <div className="min-h-screen flex items-center justify-center text-3xl font-bold">
         Loading...
       </div>
     );
@@ -612,7 +662,7 @@ export default function AdminPage() {
   }
 
   // =========================
-  // ADMIN CHECK
+  // ACCESS CHECK
   // =========================
   if (
     user?.primaryEmailAddress
@@ -634,7 +684,6 @@ export default function AdminPage() {
       {/* SIDEBAR */}
       <div className="w-60 bg-black text-white hidden lg:flex flex-col">
 
-        {/* LOGO */}
         <div className="px-6 py-6 border-b border-zinc-800">
 
           <h1 className="text-2xl font-bold">
@@ -647,7 +696,6 @@ export default function AdminPage() {
 
         </div>
 
-        {/* MENU */}
         <div className="p-4 space-y-2">
 
           <div className="flex items-center gap-3 bg-white/10 px-4 py-2.5 rounded-xl text-[15px]">
@@ -839,358 +887,6 @@ export default function AdminPage() {
               </div>
 
             </div>
-
-          </div>
-
-          {/* SEARCH */}
-          <div className="bg-white border border-zinc-200 rounded-2xl p-4 mb-5">
-
-            <div className="flex flex-col md:flex-row gap-4">
-
-              <div className="flex items-center gap-3 flex-1 bg-zinc-100 rounded-xl px-4">
-
-                <Search
-                  size={17}
-                  className="text-zinc-500"
-                />
-
-                <input
-                  type="text"
-                  placeholder="Search customer, order or phone..."
-                  value={search}
-                  onChange={(e) =>
-                    setSearch(
-                      e.target.value
-                    )
-                  }
-                  className="w-full bg-transparent outline-none py-3 text-sm"
-                />
-
-              </div>
-
-              <select
-                value={statusFilter}
-                onChange={(e) =>
-                  setStatusFilter(
-                    e.target.value
-                  )
-                }
-                className="h-11 px-4 rounded-xl border border-zinc-200 bg-white text-sm outline-none"
-              >
-
-                <option value="All">
-                  All Status
-                </option>
-
-                <option value="Order Received">
-                  Order Received
-                </option>
-
-                <option value="Processing">
-                  Processing
-                </option>
-
-                <option value="Ready">
-                  Ready
-                </option>
-
-                <option value="Completed">
-                  Completed
-                </option>
-
-              </select>
-
-            </div>
-
-          </div>
-
-          {/* TABLE */}
-          <div className="bg-white border border-zinc-200 rounded-2xl overflow-hidden">
-
-            {/* HEADER */}
-            <div className="grid grid-cols-9 gap-4 px-5 py-4 bg-zinc-100/60 border-b border-zinc-200 text-sm font-semibold text-zinc-500">
-
-              <div>Order</div>
-
-              <div>Customer</div>
-
-              <div>Product</div>
-
-              <div>Amount</div>
-
-              <div>Paid</div>
-
-              <div>Remaining</div>
-
-              <div>Status</div>
-
-              <div>Design</div>
-
-              <div>Actions</div>
-
-            </div>
-
-            {/* BODY */}
-            {loading ? (
-
-              <div className="p-10 text-center font-semibold">
-
-                Loading...
-
-              </div>
-
-            ) : (
-
-              filteredOrders.map(
-                (order) => (
-
-                  <div
-                    key={order._id}
-                    className="grid grid-cols-9 gap-4 px-5 py-3 items-center border-b border-zinc-100 hover:bg-zinc-50 transition-all"
-                  >
-
-                    {/* ORDER */}
-                    <div>
-
-                      <p className="text-xs text-zinc-500">
-
-                        Order ID
-
-                      </p>
-
-                      <h2 className="font-bold text-base">
-
-                        {order.orderId}
-
-                      </h2>
-
-                    </div>
-
-                    {/* CUSTOMER */}
-                    <div>
-
-                      <p className="font-semibold text-sm">
-
-                        {order.customerName}
-
-                      </p>
-
-                      <p className="text-xs text-zinc-500">
-
-                        {order.phone}
-
-                      </p>
-
-                    </div>
-
-                    {/* PRODUCT */}
-                    <div>
-
-                      <p className="font-medium text-sm">
-
-                        {order.product}
-
-                      </p>
-
-                    </div>
-
-                    {/* AMOUNT */}
-                    <div className="font-semibold text-sm">
-
-                      ₹ {order.amount}
-
-                    </div>
-
-                    {/* PAID */}
-                    <div className="text-green-600 font-semibold text-sm">
-
-                      ₹ {order.paid}
-
-                    </div>
-
-                    {/* REMAINING */}
-                    <div className="text-red-500 font-semibold text-sm">
-
-                      ₹ {order.remaining}
-
-                    </div>
-
-                    {/* STATUS */}
-                    <div>
-
-                      <select
-                        value={order.status}
-                        onChange={(e) =>
-                          updateStatus(
-                            order._id,
-                            e.target.value
-                          )
-                        }
-                        className="h-9 px-3 rounded-xl border border-zinc-200 bg-white text-sm outline-none"
-                      >
-
-                        <option>
-                          Order Received
-                        </option>
-
-                        <option>
-                          Processing
-                        </option>
-
-                        <option>
-                          Ready
-                        </option>
-
-                        <option>
-                          Completed
-                        </option>
-
-                      </select>
-
-                    </div>
-
-                    {/* DESIGN */}
-                    <div>
-
-                      <div className="flex items-center gap-2">
-
-                        {order.design && (
-
-                          <a
-                            href={order.design}
-                            target="_blank"
-                            className="w-9 h-9 rounded-xl bg-zinc-100 hover:bg-zinc-200 flex items-center justify-center transition"
-                          >
-
-                            <Eye
-                              size={17}
-                              className="text-zinc-700"
-                            />
-
-                          </a>
-                        )}
-
-                        <button
-                          onClick={() =>
-                            uploadDesign(
-                              order
-                            )
-                          }
-                          className="w-9 h-9 rounded-xl bg-zinc-100 hover:bg-zinc-200 flex items-center justify-center transition"
-                        >
-
-                          {
-                            order.design ? (
-
-                              <Pencil
-                                size={17}
-                                className="text-zinc-700"
-                              />
-
-                            ) : (
-
-                              <Upload
-                                size={17}
-                                className="text-zinc-700"
-                              />
-
-                            )
-                          }
-
-                        </button>
-
-                        {order.design && (
-
-                          <button
-                            onClick={() =>
-                              deleteDesign(
-                                order
-                              )
-                            }
-                            className="w-9 h-9 rounded-xl bg-zinc-100 hover:bg-red-100 flex items-center justify-center transition"
-                          >
-
-                            <Trash2
-                              size={17}
-                              className="text-red-500"
-                            />
-
-                          </button>
-                        )}
-
-                      </div>
-
-                    </div>
-
-                    {/* ACTIONS */}
-                    <div>
-
-                      <div className="flex items-center gap-2">
-
-                        <button
-                          onClick={() =>
-                            editPayment(
-                              order
-                            )
-                          }
-                          className="w-9 h-9 rounded-xl bg-zinc-100 hover:bg-zinc-200 flex items-center justify-center transition"
-                        >
-
-                          <Pencil
-                            size={17}
-                            className="text-zinc-700"
-                          />
-
-                        </button>
-
-                        <a
-                          href={`https://wa.me/91${order.phone.replace(/\D/g, "")}?text=${encodeURIComponent(
-`Your Order has been received
-
-Order ID: ${order.orderId}
-Product: ${order.product}
-Total Amount: ₹${order.amount}
-Paid: ₹${order.paid}
-Remaining: ₹${order.remaining}
-
-Thank you for choosing Printeda`
-                          )}`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="w-9 h-9 rounded-xl bg-zinc-100 hover:bg-green-100 flex items-center justify-center transition"
-                        >
-
-                          <MessageCircle
-                            size={17}
-                            className="text-green-600"
-                          />
-
-                        </a>
-
-                        <button
-                          onClick={() =>
-                            deleteOrder(
-                              order._id
-                            )
-                          }
-                          className="w-9 h-9 rounded-xl bg-zinc-100 hover:bg-red-100 flex items-center justify-center transition"
-                        >
-
-                          <Trash2
-                            size={17}
-                            className="text-red-500"
-                          />
-
-                        </button>
-
-                      </div>
-
-                    </div>
-
-                  </div>
-                )
-              )
-            )}
 
           </div>
 
