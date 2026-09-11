@@ -120,7 +120,7 @@ export default function Footer() {
         <p>
           Designed & Developed by{" "}
           <span className="text-slate-400">
-            Er. Mohd Shariq (CSE)
+            Er. Mohd Shariq
             <br />
 
             <a
