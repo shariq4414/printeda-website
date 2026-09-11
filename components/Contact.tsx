@@ -53,7 +53,13 @@ export default function Contact() {
                     href="tel:+917599982088"
                     className="font-bold hover:text-blue-400 transition"
                   >
-                    +91 7599982088
+                    +91 7599982088 , 
+                  </a>
+                  <a
+                    href="tel:+917599982088"
+                    className="font-bold hover:text-blue-400 transition"
+                  >
+                    +91 9719847661
                   </a>
                 </div>
               </div>
