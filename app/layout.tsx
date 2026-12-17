@@ -1,62 +1,63 @@
+
 import type { Metadata } from "next";
+import { Inter } from "next/font/google";
+import { ClerkProvider } from "@clerk/nextjs";
 
 import WhatsAppButton from "@/components/WhatsAppButton";
 import FloatingCallButton from "@/components/FloatingCallButton";
-
-import { Inter } from "next/font/google";
-
-import {
-  ClerkProvider,
-} from "@clerk/nextjs";
 
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title:
-    "Best Printing Shop & DSC Provider in Bulandshahr | Printeda",
+  metadataBase: new URL("https://printeda.in"),
+
+  title: {
+    default: "Printing & Digital Solutions in Bulandshahr",
+    template: "%s | PRINTEDA",
+  },
 
   description:
-    "Printeda (formerly Anwar Computer) is a trusted printing shop & Class 3 DSC provider in Bulandshahr offering flex printing, banners, visiting cards, stickers, T-shirts, branding, custom bottles & digital signature solutions since 2009.",
+    "PRINTEDA offers professional printing, Class 3 DSC assistance, website development, e-commerce websites, billing software and digital business solutions in Bulandshahr. Powered by Anwar Computer since 2009.",
 
   keywords: [
-    "Best printing shop in Bulandshahr",
-    "Printing services Bulandshahr",
+    "PRINTEDA",
+    "Printing services in Bulandshahr",
+    "Digital solutions in Bulandshahr",
+    "Class 3 DSC in Bulandshahr",
     "Flex banner printing Bulandshahr",
-    "Class 3 DSC provider Bulandshahr",
-    "Digital Signature Certificate Bulandshahr",
-    "Visiting card printing Bulandshahr",
-    "Sticker printing Bulandshahr",
-    "Custom bottle printing Bulandshahr",
-    "Graphic designing Bulandshahr",
-    "T-shirt printing Bulandshahr",
-    "Flex printing Kala Aam",
-    "Printing shop Kala Aam",
+    "Website development Bulandshahr",
+    "Billing software Bulandshahr",
+    "Google Business Profile services",
+    "E-commerce website development",
     "Anwar Computer",
-    "Printeda",
   ],
 
   openGraph: {
-    title:
-      "Best Printing Shop & DSC Provider in Bulandshahr | Printeda",
-
+    title: "PRINTEDA | Printing & Digital Solutions",
     description:
-      "Printeda (formerly Anwar Computer) is a trusted printing shop & Class 3 DSC provider in Bulandshahr offering flex printing, banners, visiting cards, stickers, custom T-shirts, branding and digital signature solutions since 2009. Trusted by 10,000+ clients across Bulandshahr & nearby areas.",
-
+      "Printing, digital signatures, website development and business software solutions in Bulandshahr. Powered by Anwar Computer since 2009.",
     url: "https://printeda.in",
-
-    siteName: "Printeda",
-
+    siteName: "PRINTEDA",
+    locale: "en_IN",
     type: "website",
-
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
+        alt: "PRINTEDA - Printing and Digital Solutions",
       },
     ],
+  },
+
+  twitter: {
+    card: "summary_large_image",
+    title: "PRINTEDA | Printing & Digital Solutions",
+    description:
+      "Printing and digital business solutions in Bulandshahr.",
+    images: ["/og-image.png"],
   },
 
   robots: {
@@ -74,31 +75,16 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-
   return (
-
     <ClerkProvider>
-
       <html lang="en-IN">
+        <body className={`${inter.className} min-h-full flex flex-col`}>
+          <div className="flex-1 pb-20">{children}</div>
 
-        <body
-          className={`${inter.className} min-h-full flex flex-col`}
-        >
-
-          <div className="flex-1 pb-20">
-
-            {children}
-
-          </div>
-
-          {/* Floating Buttons */}
           <FloatingCallButton />
           <WhatsAppButton />
-
         </body>
-
       </html>
-
     </ClerkProvider>
   );
 }
