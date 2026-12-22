@@ -1,167 +1,135 @@
+
 "use client";
 
 import Image from "next/image";
-import { ArrowRight } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, MessageCircle, Sparkles } from "lucide-react";
 
 const products = [
   {
     title: "Visiting Cards",
     price: "Starting ₹199",
     img: "/gallery/card.jpg",
-    tag: "Best Seller",
+    tag: "BEST SELLER",
   },
   {
     title: "Flex Banners",
     price: "Starting ₹20/sqft",
     img: "/gallery/flex.jpg",
-    tag: "Hot Deal",
-  },
-  {
-    title: "Rubber Stamp (Mohr)",
-    price: "Starting ₹299",
-    img: "/gallery/stamp.jpg",
-    tag: "High Demand",
+    tag: "POPULAR",
   },
   {
     title: "Custom T-Shirts",
     price: "Starting ₹399",
     img: "/gallery/tshirt.jpg",
-    tag: "Popular",
-  },
-  {
-    title: "Stickers",
-    price: "Starting ₹99",
-    img: "/gallery/stickers.jpg",
-    tag: "Budget",
-  },
-  {
-    title: "ID Cards",
-    price: "Starting ₹120",
-    img: "/gallery/idcards.jpg",
-    tag: "Bulk Orders",
-  },
-  {
-    title: "Trophies",
-    price: "Starting ₹99",
-    img: "/gallery/tropy.jpg",
-    tag: "Premium",
+    tag: "CUSTOM MADE",
   },
   {
     title: "Mugs Printing",
     price: "Starting ₹249",
     img: "/gallery/mug.jpg",
-    tag: "Gift Item",
+    tag: "GIFT FAVOURITE",
   },
 ];
 
+const whatsappNumber = "917599982088";
+
+function getWhatsAppLink(product: string) {
+  const message = `Hello PRINTEDA, I would like to enquire about ${product}. Please share the details and ordering process.`;
+  return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+}
+
 export default function Products() {
-
-  // 🔥 scroll function
-  const scrollToContact = () => {
-    document.getElementById("contact")?.scrollIntoView({
-      behavior: "smooth",
-    });
-  };
-
   return (
-    <section className="py-24 bg-slate-50">
-      <div className="max-w-7xl mx-auto px-6">
+    <section className="relative overflow-hidden bg-white py-16 sm:py-20 md:py-24">
+
+      {/* Background decoration */}
+      <div className="pointer-events-none absolute -left-40 top-20 h-80 w-80 rounded-full bg-blue-100/50 blur-[100px]" />
+      <div className="pointer-events-none absolute -right-40 bottom-0 h-80 w-80 rounded-full bg-violet-100/50 blur-[100px]" />
+
+      <div className="relative mx-auto max-w-7xl px-5 sm:px-6">
 
         {/* Heading */}
-        <div className="text-center mb-16">
-          <p className="text-blue-600 font-semibold mb-3">
-            Most Ordered Products
-          </p>
+        <div className="mb-10 text-center md:mb-12">
+          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-blue-100 bg-blue-50 px-4 py-2 text-xs font-extrabold uppercase tracking-widest text-blue-700">
+            <Sparkles size={14} />
+            Customer Favourites
+          </div>
 
-          <h2 className="text-4xl md:text-5xl font-black mb-4 text-slate-900">
-            Popular Products
+          <h2 className="text-3xl font-black tracking-tight text-slate-950 sm:text-4xl md:text-5xl">
+            Our Most Popular{" "}
+            <span className="bg-gradient-to-r from-blue-600 to-violet-600 bg-clip-text text-transparent">
+              Products.
+            </span>
           </h2>
 
-          <p className="text-slate-600 max-w-xl mx-auto">
-            Affordable pricing with premium quality.
+          <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-slate-600 sm:text-base">
+            Explore customer favourites, from professional business
+            stationery to personalised gifts and promotional products.
           </p>
         </div>
 
-        {/* Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
-
-          {products.map((item, i) => (
-            <div
-              key={i}
-              className="group bg-white rounded-3xl overflow-hidden 
-              shadow-sm hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 relative"
+        {/* Four featured products */}
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+          {products.map((item) => (
+            <article
+              key={item.title}
+              className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-blue-200 hover:shadow-xl hover:shadow-blue-900/10"
             >
-
               {/* Image */}
-              <div className="relative h-48 overflow-hidden">
+              <div className="relative aspect-[4/3] overflow-hidden bg-slate-100">
                 <Image
                   src={item.img}
-                  alt={item.title}
+                  alt={`${item.title} by PRINTEDA`}
                   fill
-                  className="object-cover group-hover:scale-110 transition duration-500"
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                  className="object-cover transition-transform duration-700 group-hover:scale-105"
                 />
 
-                {/* Tag */}
-                <span className="absolute top-3 left-3 bg-blue-600 text-white text-xs px-3 py-1 rounded-full font-semibold">
+                <span className="absolute left-3 top-3 rounded-md border border-white/50 bg-white/95 px-3 py-1.5 text-[9px] font-extrabold tracking-wider text-blue-800 shadow-sm">
                   {item.tag}
                 </span>
-
-                {/* 🔥 CLICKABLE OVERLAY */}
-                <div
-                  onClick={scrollToContact}
-                  className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 
-                  transition flex items-center justify-center cursor-pointer z-10"
-                >
-                  <span className="text-white font-semibold flex items-center gap-2">
-                    Quick Order <ArrowRight size={16} />
-                  </span>
-                </div>
-
               </div>
 
-              {/* Content */}
-              <div className="p-6 text-center">
-
-                <h3 className="font-bold text-lg text-slate-900 mb-1">
+              {/* Product information */}
+              <div className="flex flex-1 flex-col p-5">
+                <h3 className="text-lg font-extrabold text-slate-900">
                   {item.title}
                 </h3>
 
-                <p className="text-blue-600 font-bold text-sm mb-2">
+                <p className="mt-2 w-fit rounded-lg bg-blue-50 px-3 py-1.5 text-sm font-extrabold text-blue-700">
                   {item.price}
                 </p>
 
-                <p className="text-xs text-slate-500 mb-4">
-                  Limited time offer • Fast delivery available
+                <p className="mt-3 text-xs leading-5 text-slate-500">
+                  Customisation available. Contact us for designs,
+                  quantities and bulk pricing.
                 </p>
 
-                {/* WhatsApp CTA */}
                 <a
-                  href={`https://wa.me/917599982088?text=Hi%2C%20I%20want%20to%20order%20${item.title}`}
+                  href={getWhatsAppLink(item.title)}
                   target="_blank"
-                  className="inline-block w-full bg-blue-600 hover:bg-blue-700 text-white py-2.5 rounded-xl font-semibold transition"
+                  rel="noopener noreferrer"
+                  className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-blue-700 px-4 py-3 text-sm font-bold text-white transition hover:bg-blue-800"
                 >
-                  Order Now
+                  <MessageCircle size={16} />
+                  Enquire Now
+                  <ArrowRight size={15} />
                 </a>
-
               </div>
-            </div>
+            </article>
           ))}
-
         </div>
 
-        {/* Bottom CTA */}
-        <div className="text-center mt-16">
-          <p className="text-slate-600 mb-4">
-            Need bulk order or custom design?
-          </p>
-
-          <a
-            href="https://wa.me/917599982088"
-            target="_blank"
-            className="inline-block bg-green-500 hover:bg-green-600 text-white px-8 py-4 rounded-xl font-bold shadow-lg transition hover:scale-105"
+        {/* View all services */}
+        <div className="mt-10 text-center md:mt-12">
+          <Link
+            href="/services/printing"
+            className="inline-flex items-center gap-2 rounded-xl border border-blue-200 bg-white px-6 py-3.5 text-sm font-extrabold text-blue-700 shadow-sm transition hover:border-blue-600 hover:bg-blue-50"
           >
-            💬 Chat on WhatsApp
-          </a>
+            Explore All Printing Services
+            <ArrowRight size={17} />
+          </Link>
         </div>
 
       </div>

@@ -1,7 +1,7 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import Services from "@/components/Services";
-import Products from "@/components/Products";
+//import Products from "@/components/Products";
 import WhyUs from "@/components/WhyUs";
 import About from "@/components/About";
 import QuickOrder from "@/components/QuickOrder";
@@ -25,7 +25,7 @@ export default function Home() {
       <Services />
 
       {/* PRODUCTS */}
-      <Products />
+      
 
       {/* WHY US */}
       <WhyUs />

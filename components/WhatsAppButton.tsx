@@ -1,9 +1,10 @@
+
 import { MessageCircle } from "lucide-react";
 
 export default function WhatsAppButton() {
   const phone = "917599982088";
   const message =
-    "Hi Printeda, I have a query regarding Printing/DSC services.";
+    "Hi PRINTEDA, I have a query regarding your printing and digital services.";
 
   const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
 
@@ -12,14 +13,11 @@ export default function WhatsAppButton() {
       href={url}
       target="_blank"
       rel="noopener noreferrer"
-      className="fixed bottom-6 right-6 z-50 bg-[#25D366] text-white px-4 py-3 rounded-full shadow-xl hover:shadow-2xl hover:scale-110 transition flex items-center gap-2 group"
+      aria-label="Chat with PRINTEDA on WhatsApp"
+      title="Chat with us on WhatsApp"
+      className="fixed bottom-5 right-5 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition duration-300 hover:scale-110 hover:shadow-xl"
     >
-      <MessageCircle size={24} />
-
-      {/* Always visible on mobile, expand on hover desktop */}
-      <span className="text-sm font-semibold sm:max-w-0 sm:overflow-hidden sm:group-hover:max-w-xs sm:group-hover:ml-2 transition-all duration-300 whitespace-nowrap">
-        Chat with us
-      </span>
+      <MessageCircle size={27} />
     </a>
   );
 }

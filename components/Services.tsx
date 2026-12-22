@@ -1,191 +1,331 @@
+
 "use client";
 
+import Image from "next/image";
+import Link from "next/link";
 import {
-  Printer,
-  ShieldCheck,
-  Shirt,
-  Sticker,
-  Layers,
-  IdCard,
-  Map,
-  Trophy,
-  Zap,
   ArrowRight,
-  Stamp
+  Printer,
+  Globe,
+  ShieldCheck,
+  CheckCircle2,
+  Sparkles,
 } from "lucide-react";
+
 import Reveal from "@/components/Reveal";
 
-const services = [
+const printingImages = [
   {
-    title: "Commercial Printing",
-    description:
-      "High-quality Flex, Banners, Posters & Offset printing for business branding.",
-    icon: <Printer className="w-8 h-8 text-blue-600" />,
-    features: ["Flex & Vinyl", "Visiting Cards", "Brochures"],
-    link: "#contact",
+    src: "/images/visiting-cards.jpg",
+    title: "Visiting Cards",
+    description: "Professional business cards",
   },
   {
-    title: "Digital Signatures (DSC)",
-    description:
-      "Fast & secure Class 3 DSC for Income Tax, GST, and e-Tendering.",
-    icon: <ShieldCheck className="w-8 h-8 text-green-600" />,
-    features: ["Class 3 DSC", "DGFT", "e-Tendering"],
-    link: "/services/dsc",
-    highlight: true, // ⭐ MOST IMPORTANT
+    src: "/images/flex-banner.jpg",
+    title: "Flex Banners",
+    description: "Large-format printing",
   },
   {
-    title: "Custom T-Shirts & Mugs",
-    description:
-      "Personalized T-shirts, mugs & gifts for branding, events & gifting.",
-    icon: <Shirt className="w-8 h-8 text-pink-600" />,
-    features: ["Custom Prints", "Bulk Orders", "Premium Quality"],
-    link: "#contact",
+    src: "/images/tshirt-printing.jpg",
+    title: "Custom T-Shirts",
+    description: "Personalised apparel",
   },
   {
-    title: "Advanced Sticker Cutting",
-    description:
-      "Precision die-cut stickers for branding, packaging & promotion.",
-    icon: <Sticker className="w-8 h-8 text-orange-500" />,
-    features: ["Die-Cut", "Gloss & Matte", "Custom Shapes"],
-    link: "#contact",
+    src: "/images/mug-printing.jpg",
+    title: "Printed Mugs",
+    description: "Custom gifts and merchandise",
   },
   {
-    title: "Premium ID Cards",
-    description:
-      "High-quality PVC ID cards for schools, offices & events.",
-    icon: <IdCard className="w-8 h-8 text-indigo-600" />,
-    features: ["PVC Cards", "Lanyards", "Bulk Printing"],
-    link: "#contact",
+    src: "/images/custom-stickers.jpg",
+    title: "Stickers & Labels",
+    description: "Product branding",
   },
   {
-    title: "Map Lamination",
-    description:
-      "Durable lamination for maps, charts & important documents.",
-    icon: <Map className="w-8 h-8 text-teal-600" />,
-    features: ["Large Size", "Waterproof", "Long-lasting"],
-    link: "#contact",
-  },
-  {
+    src: "/images/trophies.jpg",
     title: "Trophies & Medals",
-    description:
-      "Customized trophies & medals for schools, events & corporate awards.",
-    icon: <Trophy className="w-8 h-8 text-yellow-500" />,
-    features: ["Custom Design", "Bulk Orders", "Premium Finish"],
-    link: "#contact",
+    description: "Awards and recognition",
+  },
+];
+
+const digitalImages = [
+  {
+    src: "/images/digital-signature.jpg",
+    title: "Class 3 DSC",
+    description: "Digital signature assistance",
   },
   {
-    title: "Rubber Stamps (Mohr)",
-    description:
-    "Custom rubber stamps for offices, shops, and official use with clean and durable impressions.",
-    icon: <Stamp className="w-8 h-8 text-red-600" />,
-    features: ["Round & Rectangle", "Self-Inking", "Fast Delivery"],
-    link: "#contact",
-}
+    src: "/images/website.jpg",
+    title: "Website Development",
+    description: "Professional business websites",
+  },
+  {
+    src: "/images/ecommerce.jpg",
+    title: "E-Commerce",
+    description: "Online shopping websites",
+  },
+  {
+    src: "/images/google-business.jpg",
+    title: "Google Business Profile",
+    description: "Local business visibility",
+  },
+  {
+    src: "/images/billing-software.jpg",
+    title: "Billing Software",
+    description: "Business management solutions",
+  },
+  {
+    src: "/images/seo.jpg",
+    title: "SEO Services",
+    description: "Improve online visibility",
+  },
 ];
+
+function ImageTile({
+  src,
+  title,
+  description,
+}: {
+  src: string;
+  title: string;
+  description: string;
+}) {
+  return (
+    <div className="group relative aspect-[5/4] overflow-hidden rounded-xl bg-slate-200">
+      <Image
+        src={src}
+        alt={title}
+        fill
+        sizes="(max-width: 768px) 45vw, 22vw"
+        className="object-cover transition duration-500 group-hover:scale-110"
+      />
+
+      <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/10 to-transparent" />
+
+      <div className="absolute bottom-0 left-0 right-0 p-3">
+        <h4 className="text-xs font-extrabold text-white sm:text-sm">
+          {title}
+        </h4>
+        <p className="mt-1 text-[10px] text-white/75 sm:text-xs">
+          {description}
+        </p>
+      </div>
+    </div>
+  );
+}
 
 export default function Services() {
   return (
-    <section id="services" className="py-24 bg-white">
-      <div className="max-w-7xl mx-auto px-6">
+    <section id="services" className="overflow-hidden bg-white">
 
-        {/* Heading */}
-        <div className="text-center mb-16">
-          <p className="text-blue-600 font-semibold mb-3">
-            Everything You Need — All Under One Roof
-          </p>
-
-          <h2 className="text-4xl md:text-5xl font-black text-slate-900 mb-4">
-            Our Services
-          </h2>
-
-          <p className="text-slate-600 max-w-xl mx-auto">
-            From Digital Signatures to custom branding, we provide complete printing
-            solutions for businesses, events, and individuals.
-          </p>
+      {/* INTRODUCTION */}
+      <div className="px-5 pb-12 pt-20 text-center sm:px-6 md:pb-14 md:pt-24">
+        <div className="mx-auto mb-5 inline-flex items-center gap-2 rounded-full border border-blue-100 bg-blue-50 px-4 py-2 text-xs font-bold uppercase tracking-widest text-blue-700">
+          <Sparkles size={14} />
+          Everything Your Business Needs
         </div>
 
-        {/* Cards */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
-          {services.map((service, index) => (
-            <Reveal key={index} delay={index * 0.08}>
-              <a href={service.link}>
+        <h2 className="mx-auto max-w-4xl text-3xl font-black tracking-tight text-slate-950 sm:text-4xl md:text-6xl">
+          What Can We{" "}
+          <span className="bg-gradient-to-r from-blue-600 via-violet-600 to-purple-600 bg-clip-text text-transparent">
+            Do For You?
+          </span>
+        </h2>
 
-                <div
-                  className={`p-8 border rounded-3xl bg-white cursor-pointer
-                  transition-all duration-300 group hover:-translate-y-2
-                  hover:shadow-2xl hover:shadow-blue-100
-
-                  ${
-                    service.highlight
-                      ? "border-blue-500 shadow-lg scale-105"
-                      : "border-slate-100 hover:border-blue-300"
-                  }
-                `}
-                >
-
-                  {/* ⭐ Highlight Badge */}
-                  {service.highlight && (
-                    <span className="inline-block text-xs bg-blue-600 text-white px-3 py-1 rounded-full mb-3 font-bold">
-                    🔥 Most Popular
-                    </span>
-                  )}
-
-                  {/* Icon */}
-                  <div className="mb-5 inline-block p-3 bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl group-hover:scale-110 transition">
-                    {service.icon}
-                  </div>
-
-                  {/* Title */}
-                  <h3 className="text-lg font-bold mb-2 text-slate-900">
-                    {service.title}
-                  </h3>
-
-                  {/* Description */}
-                  <p className="text-slate-600 text-sm mb-4 leading-relaxed">
-                    {service.description}
-                  </p>
-
-                  {/* Features */}
-                  <ul className="space-y-1 mb-4">
-                    {service.features.map((feature, fIndex) => (
-                      <li
-                        key={fIndex}
-                        className="flex items-center gap-2 text-xs font-semibold text-slate-500"
-                      >
-                        <Zap size={12} className="text-blue-500" />
-                        {feature}
-                      </li>
-                    ))}
-                  </ul>
-
-                  {/* CTA inside card */}
-                  <div className="flex items-center gap-2 text-blue-600 font-semibold text-sm">
-                    Get Started <ArrowRight size={14} />
-                  </div>
-
-                </div>
-
-              </a>
-            </Reveal>
-          ))}
-        </div>
-
-        {/* 🔥 Bottom CTA */}
-        <div className="text-center mt-16">
-          <p className="text-slate-600 mb-4">
-            Not sure what you need?
-          </p>
-
-          <a
-            href="https://wa.me/917599982088"
-            target="_blank"
-            className="inline-block bg-green-500 hover:bg-green-600 text-white px-8 py-4 rounded-xl font-bold shadow-lg transition hover:scale-105"
-          >
-            💬 Chat on WhatsApp
-          </a>
-        </div>
-
+        <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-slate-600 sm:text-base md:text-lg">
+          Need something printed? Want to take your business online?
+          Explore our printing and digital services, all under one roof
+          in Bulandshahr.
+        </p>
       </div>
+
+      {/* PRINTING CATEGORY */}
+      <div className="relative bg-gradient-to-br from-[#08152F] via-[#102B55] to-[#101B38] py-16 md:py-20">
+
+        <div className="pointer-events-none absolute -left-40 top-0 h-96 w-96 rounded-full bg-blue-500/20 blur-[110px]" />
+
+        <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-5 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+
+          {/* Printing content */}
+          <Reveal>
+            <div>
+              <span className="inline-flex items-center gap-2 rounded-full border border-blue-300/20 bg-blue-400/10 px-4 py-2 text-xs font-bold uppercase tracking-widest text-blue-200">
+                <Printer size={15} />
+                PRINTING & BRANDING
+              </span>
+
+              <h3 className="mt-7 text-3xl font-black leading-tight text-white sm:text-4xl lg:text-5xl">
+                Printing, Custom Gifts{" "}
+                <span className="text-blue-300">
+                  & Branding.
+                </span>
+              </h3>
+
+              <p className="mt-5 max-w-lg text-sm leading-7 text-slate-300 sm:text-base">
+                Get everything printed and customised for your business,
+                shop, event or personal use. From visiting cards and
+                banners to personalised gifts, we bring your ideas to life.
+              </p>
+
+              <ul className="mt-7 space-y-3">
+                {[
+                  "Visiting Cards & Business Stationery",
+                  "Flex Banners, Posters & Pamphlets",
+                  "Custom T-Shirts, Mugs & Gifts",
+                  "Stickers, Labels & ID Cards",
+                  "Trophies, Medals & Rubber Stamps",
+                ].map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-center gap-3 text-sm font-semibold text-slate-200"
+                  >
+                    <CheckCircle2
+                      size={17}
+                      className="shrink-0 text-blue-300"
+                    />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+
+              <Link
+                href="/services/printing"
+                className="mt-9 inline-flex items-center gap-3 rounded-xl bg-blue-600 px-6 py-4 text-sm font-extrabold text-white shadow-lg shadow-blue-950/30 transition hover:-translate-y-1 hover:bg-blue-500"
+              >
+                View All Printing Services
+                <ArrowRight size={18} />
+              </Link>
+            </div>
+          </Reveal>
+
+          {/* Real printing images */}
+          <Reveal delay={0.12}>
+            <div className="grid grid-cols-2 gap-3 sm:gap-4">
+              {printingImages.map((item) => (
+                <ImageTile
+                  key={item.title}
+                  src={item.src}
+                  title={item.title}
+                  description={item.description}
+                />
+              ))}
+            </div>
+          </Reveal>
+        </div>
+      </div>
+
+      {/* DIGITAL CATEGORY */}
+      <div className="relative bg-gradient-to-br from-[#F5F3FF] via-[#F8F7FF] to-[#EEF2FF] py-16 md:py-20">
+
+        <div className="pointer-events-none absolute -right-40 top-0 h-96 w-96 rounded-full bg-violet-300/30 blur-[110px]" />
+
+        <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-5 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+
+          {/* Digital content */}
+          <Reveal>
+            <div>
+              <span className="inline-flex items-center gap-2 rounded-full border border-violet-200 bg-white/70 px-4 py-2 text-xs font-bold uppercase tracking-widest text-violet-700">
+                <Globe size={15} />
+                DIGITAL & BUSINESS SOLUTIONS
+              </span>
+
+              <h3 className="mt-7 text-3xl font-black leading-tight text-slate-950 sm:text-4xl lg:text-5xl">
+                Websites, DSC{" "}
+                <span className="bg-gradient-to-r from-violet-600 to-blue-600 bg-clip-text text-transparent">
+                  & Business Solutions.
+                </span>
+              </h3>
+
+              <p className="mt-5 max-w-lg text-sm leading-7 text-slate-600 sm:text-base">
+                Take your business online, improve your visibility and
+                simplify everyday operations with professional digital
+                solutions designed around your business.
+              </p>
+
+              <ul className="mt-7 space-y-3">
+                {[
+                  "Class 3 Digital Signature Certificates",
+                  "Business Website Development",
+                  "E-Commerce Website Development",
+                  "Google Business Profile & SEO",
+                  "Billing & Custom Business Software",
+                ].map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-center gap-3 text-sm font-semibold text-slate-700"
+                  >
+                    <CheckCircle2
+                      size={17}
+                      className="shrink-0 text-violet-600"
+                    />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+
+              <Link
+                href="/services/digital"
+                className="mt-9 inline-flex items-center gap-3 rounded-xl bg-gradient-to-r from-violet-600 to-blue-600 px-6 py-4 text-sm font-extrabold text-white shadow-lg shadow-violet-300/30 transition hover:-translate-y-1 hover:shadow-xl"
+              >
+                View All Digital Services
+                <ArrowRight size={18} />
+              </Link>
+            </div>
+          </Reveal>
+
+          {/* Real digital images */}
+          <Reveal delay={0.12}>
+            <div className="grid grid-cols-2 gap-3 sm:gap-4">
+              {digitalImages.map((item) => (
+                <ImageTile
+                  key={item.title}
+                  src={item.src}
+                  title={item.title}
+                  description={item.description}
+                />
+              ))}
+            </div>
+          </Reveal>
+        </div>
+      </div>
+
+      {/* FEATURED DSC SHORTCUT */}
+      <div className="bg-white px-5 py-12 sm:px-6 md:py-16">
+        <Reveal>
+          <div className="mx-auto flex max-w-5xl flex-col items-start justify-between gap-6 rounded-3xl border border-blue-100 bg-gradient-to-r from-blue-50 via-white to-violet-50 p-6 shadow-lg shadow-blue-100/40 sm:p-8 md:flex-row md:items-center">
+
+            <div className="flex items-start gap-4">
+              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-blue-700 text-white shadow-lg shadow-blue-200">
+                <ShieldCheck size={29} />
+              </div>
+
+              <div>
+                <span className="text-xs font-extrabold uppercase tracking-widest text-blue-700">
+                  Need a Digital Signature?
+                </span>
+
+                <h3 className="mt-2 text-xl font-black text-slate-950 sm:text-2xl">
+                  Get Assistance with Class 3 DSC
+                </h3>
+
+                <p className="mt-2 max-w-xl text-sm leading-6 text-slate-600">
+                  For GST, Income Tax, MCA, government portals and
+                  e-Tendering requirements.
+                </p>
+              </div>
+            </div>
+
+            <Link
+              href="/services/dsc"
+              className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-blue-700 px-6 py-4 text-sm font-extrabold text-white shadow-lg shadow-blue-200 transition hover:-translate-y-1 hover:bg-blue-800"
+            >
+              Explore DSC Services
+              <ArrowRight size={18} />
+            </Link>
+
+          </div>
+        </Reveal>
+      </div>
+
     </section>
   );
 }
