@@ -10,59 +10,88 @@ import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"] });
 
+const siteUrl = "https://printeda.in";
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://printeda.in"),
+  metadataBase: new URL(siteUrl),
+
+  applicationName: "PRINTEDA",
 
   title: {
-    default: "Printing & Digital Solutions in Bulandshahr",
+    default:
+      "Printing Shop & Class 3 DSC Services in Bulandshahr | PRINTEDA",
     template: "%s | PRINTEDA",
   },
 
   description:
-    "PRINTEDA offers professional printing, Class 3 DSC assistance, website development, e-commerce websites, billing software and digital business solutions in Bulandshahr. Powered by Anwar Computer since 2009.",
+    "PRINTEDA (Anwar Computer) provides printing services, flex banners, visiting cards, Class 3 DSC assistance, website development and billing software in Bulandshahr, Uttar Pradesh. Trusted since 2009.",
 
   keywords: [
     "PRINTEDA",
-    "Printing services in Bulandshahr",
-    "Digital solutions in Bulandshahr",
-    "Class 3 DSC in Bulandshahr",
-    "Flex banner printing Bulandshahr",
-    "Website development Bulandshahr",
-    "Billing software Bulandshahr",
-    "Google Business Profile services",
-    "E-commerce website development",
     "Anwar Computer",
+    "printing shop in Bulandshahr",
+    "printing services in Bulandshahr",
+    "best printing shop in Bulandshahr",
+    "flex banner printing Bulandshahr",
+    "visiting card printing Bulandshahr",
+    "digital printing Bulandshahr",
+    "Class 3 DSC in Bulandshahr",
+    "Class 3 Digital Signature Certificate Bulandshahr",
+    "DSC provider in Bulandshahr",
+    "digital signature services",
+    "website development Bulandshahr",
+    "e-commerce website development",
+    "billing software Bulandshahr",
+    "Google Business Profile services",
   ],
 
+  authors: [
+    {
+      name: "PRINTEDA",
+      url: siteUrl,
+    },
+  ],
+
+  creator: "PRINTEDA",
+  publisher: "PRINTEDA",
+
   openGraph: {
-    title: "PRINTEDA | Printing & Digital Solutions",
-    description:
-      "Printing, digital signatures, website development and business software solutions in Bulandshahr. Powered by Anwar Computer since 2009.",
-    url: "https://printeda.in",
-    siteName: "PRINTEDA",
-    locale: "en_IN",
     type: "website",
+    locale: "en_IN",
+    url: siteUrl,
+    siteName: "PRINTEDA",
+    title:
+      "PRINTEDA | Printing Shop & Digital Solutions in Bulandshahr",
+    description:
+      "Explore professional printing, Class 3 DSC assistance, website development, e-commerce and billing software services in Bulandshahr. Powered by Anwar Computer since 2009.",
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "PRINTEDA - Printing and Digital Solutions",
+        alt: "PRINTEDA - Printing and Digital Solutions in Bulandshahr",
       },
     ],
   },
 
   twitter: {
     card: "summary_large_image",
-    title: "PRINTEDA | Printing & Digital Solutions",
+    title: "PRINTEDA | Printing & Digital Solutions in Bulandshahr",
     description:
-      "Printing and digital business solutions in Bulandshahr.",
+      "Printing services, Class 3 DSC assistance, website development and business software solutions in Bulandshahr.",
     images: ["/og-image.png"],
   },
 
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
   },
 
   verification: {
