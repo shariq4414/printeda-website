@@ -13,18 +13,6 @@ const inter = Inter({ subsets: ["latin"] });
 export const metadata: Metadata = {
   metadataBase: new URL("https://printeda.in"),
 
-  // Favicon configuration
-  icons: {
-    icon: [
-      {
-        url: "/favicon.png",
-        type: "image/png",
-        sizes: "512x512",
-      },
-    ],
-    apple: "/favicon.png",
-  },
-
   title: {
     default: "Printing & Digital Solutions in Bulandshahr",
     template: "%s | PRINTEDA",
